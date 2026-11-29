@@ -6,7 +6,7 @@
 
 With this mod, you can search for artifacts, buy them from other characters, and sell them to other characters. The game doesn't have an artifact trading system, so this mod adds one. Since such a system would not be usable without advanced artifact filtering and sorting, it adds an "artifact finder" as well.
 
-In version 1.9, CK3 enabled destroying of artifacts for gold, however it's fairly limited. No actual trading takes place, you can only destroy, and only common and masterwork artifacts. Furthermore, you can *always* get rid of your artifacts, which undermines the realism.
+Vanilla only lets you destroy artifacts for gold, and only common and masterwork ones, with no actual trading. Furthermore, you can *always* get rid of your artifacts, which undermines the realism.
 
 This mod adds what is missing, and more. The system is balanced so that it does not offer significant advantages to the player. The AI will use it as well, initiating, accepting, or rejecting buy and sell interactions based on a comprehensive estimation of the artifact's usefulness and significance.
 
@@ -33,8 +33,6 @@ In the "Roads to Power" DLC, CK3 added buying and selling artifacts by landless 
 * Artifacts can be bought in all holding types above a certain development level (configurable via game rule), and their quality and wealth (and therefore rarity and price) depend on that level as well.
 * Artifacts sold by merchants are still better on average, but in a more balanced way. They will be destroyed or replaced after some time if not bought.
 * AI landless adventurers will regularly buy and sell artifacts as well.
-
-In addition, currently this mod fixes a [vanilla issue](https://forum.paradoxplaza.com/forum/threads/ai-landless-adventurers-are-not-visiting-settlements-if-you-switch-to-any-of-them-you-cant-as-well.1712826/) that prevents AI landless adventurers from visiting holdings.
 
 Since the original vanilla event chain can't be changed without a significant compatibility sacrifice, this mod disables the artifact trading options in the vanilla chain and adds an entirely new chain, reachable via a new option of the **Visit Holding** decision.
 
@@ -155,6 +153,7 @@ The **Buy Artifacts** and **Sell Artifacts** interactions might become slow if t
 * [French Translation (by @Pata)](https://steamcommunity.com/sharedfiles/filedetails/?id=2976975086)
 * [Korean Translation (by @Yankee)](https://steamcommunity.com/sharedfiles/filedetails/?id=3353861078)
 * [German Translation (by @finallyciv)](https://steamcommunity.com/sharedfiles/filedetails/?id=3355568022)
+* [Japanese Translation (by @gizocco)](https://steamcommunity.com/sharedfiles/filedetails/?id=3802098805)
 * [GitHub Repository](https://github.com/pharaox/artifact_trade)
 
 Thumbnail Source: [*Herr Dietmar von Aist* from Codex Manesse](https://commons.wikimedia.org/wiki/File:D_v_aist.jpg)

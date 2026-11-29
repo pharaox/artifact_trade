@@ -1,5 +1,11 @@
 # Changelog
 
+## Version 0.19.1
+
+### Localization
+
+* Added English localization for Japanese and Polish.
+
 ## Version 0.19.0
 
 ### UI Improvements
