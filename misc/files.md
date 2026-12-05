@@ -33,3 +33,7 @@
 * `common/modifiers/00_historical_artifact_modifiers.txt`
   * Entire file
     * => `common/scripted_triggers/at_artifact_modifier_triggers.txt`
+* `common/scripted_triggers/00_pet_triggers.txt`
+  * `can_laamp_sell_eagle_trigger`
+    * => `common/scripted_triggers/at_event_triggers.txt`
+      * `at_can_laamp_sell_eagle_trigger`

@@ -2,6 +2,10 @@
 
 ## Version 0.19.1
 
+### Compatibility
+
+* Adapted to CK3 1.21.1.
+
 ### Localization
 
 * Added English localization for Japanese and Polish.
