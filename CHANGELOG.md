@@ -1,6 +1,15 @@
 # Changelog
 
-## Version 0.19.2
+## Version 0.20.0
+
+### Decisions
+
+* Added the "Buy & Sell Artifacts" event chain to the "Visit Holding" decision for merchants.
+* Disabled buying arms and armor from the blacksmith in the merchants' vanilla "Visit Holding" event chain in favor of the new chain.
+
+### Balance
+
+* Merchants now always have the largest trading range.
 
 ### Compatibility
 

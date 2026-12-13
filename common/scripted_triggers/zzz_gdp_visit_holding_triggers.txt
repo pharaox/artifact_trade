@@ -1,0 +1,21 @@
+﻿visit_holding_guilds_blocked_trigger = {
+	OR = {
+		NOT = {
+			any_character_artifact = {
+				OR = {
+					rarity = common
+					rarity = masterwork
+				}
+				NOT = { artifact_type = creature }
+			}
+		}
+		has_variable = 1111_has_improved_artifact_recently
+	}
+	OR = {
+		has_variable = 1111_has_bought_artifact_recently
+		#STA The blacksmith is disabled in favor of the "Buy & Sell Artifacts" event chain
+		has_game_rule = at_improved_vls_decision_enabled
+	}
+	has_variable = 1110_visited_guild_master_recently
+	has_variable = visit_holding_guilds_area_refresh_tracker
+}

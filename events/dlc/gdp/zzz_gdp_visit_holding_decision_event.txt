@@ -1,0 +1,93 @@
+﻿namespace = gdp_visit_holding_decision_event
+
+#Visit Craftsmen Guild
+gdp_visit_holding_decision_event.1110 = {
+	type = character_event
+	id_override_priority = 10 #STA
+	title = gdp_visit_holding_decision_event.1110.t
+	window = visit_settlement_window
+	desc = gdp_visit_holding_decision_event.1110.desc
+
+	theme = merchant
+	override_sound = { reference = "event:/SFX/Events/Themes/sfx_event_theme_type_generic" }
+	override_background = { reference = gdp_artisan_street_crowd }
+
+	left_portrait = {
+		character = root
+		animation = steward
+		camera = camera_event_scheme_center
+	}
+	#Visit Curator
+	option = {
+		name = gdp_visit_holding_decision_event.1110.a
+		trigger = {
+			custom_tooltip = {
+				text = gdp_visit_holding_decision_event.1110.a.no.arfitfacts.tt
+				any_character_artifact = {
+					OR = {
+						rarity = common
+						rarity = masterwork
+					}
+					NOT = { artifact_type = creature }
+				}
+			}
+			#You're on cooldown
+			custom_tooltip = {
+				text = gdp_visit_holding_decision_event.1110.a.cooldown.tt
+				NOT = { has_variable = 1111_has_improved_artifact_recently }
+			}
+		}
+		show_as_unavailable = { always = yes }
+		reason = curator
+		custom_tooltip = gdp_visit_holding_decision_event.1110.a.tt
+		trigger_event = gdp_visit_holding_decision_event.1111
+	}
+	#Visit Blacksmith
+	option = {
+		name = gdp_visit_holding_decision_event.1110.b
+		trigger = {
+			#STA Disabled in favor of the "Buy & Sell Artifacts" event chain
+			NOT = { has_game_rule = at_improved_vls_decision_enabled }
+			#You're on cooldown
+			custom_tooltip = {
+				text = gdp_visit_holding_decision_event.1110.b.cooldown.tt
+				NOT = { has_variable = 1111_has_bought_artifact_recently }
+			}
+		}
+		show_as_unavailable = {
+			NOT = { has_game_rule = at_improved_vls_decision_enabled }
+		}
+		reason = blacksmith
+		custom_tooltip = gdp_visit_holding_decision_event.1110.b.tt
+		trigger_event = gdp_visit_holding_decision_event.1112
+	}
+	#Visit Guild Master
+	option = {
+		name = gdp_visit_holding_decision_event.1110.c
+		trigger = {
+			#You're on cooldown
+			custom_tooltip = {
+				text = gdp_visit_holding_decision_event.1110.c.cooldown.tt
+				NOT = { has_variable = 1110_visited_guild_master_recently }
+			}
+			#You have no associates
+			custom_tooltip = {
+				text = gdp_visit_holding_decision_event.1110.c.no.associate.tt
+				any_courtier = {
+					is_available_ai_adult = yes
+				}
+			}
+		}
+		show_as_unavailable = { always = yes }
+		reason = guild_master
+		custom_tooltip = gdp_visit_holding_decision_event.1110.c.tt
+		trigger_event = gdp_visit_holding_decision_event.1113
+	}
+	#Leave
+	option = {
+		name = gdp_visit_holding_decision_event.1110.d
+		custom_tooltip = gdp_visit_holding_decision_event.1110.d.tt
+		trigger_event = gdp_visit_holding_decision_event.1000
+	}
+}
+

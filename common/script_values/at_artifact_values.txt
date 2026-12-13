@@ -1738,6 +1738,10 @@ at_artifact_trading_range_value = {
 		value = define:NTaskContract|ADVENTURER_DISTANCE_RESTRICTION
 	}
 	else_if = {
+		limit = { is_landless_merchant = yes }
+		value = at_squared_distance_massive
+	}
+	else_if = {
 		limit = {
 			OR = {
 				exists = current_travel_plan

@@ -33,8 +33,9 @@ In the "Roads to Power" DLC, CK3 added buying and selling artifacts by landless 
 * Artifacts can be bought in all holding types above a certain development level (configurable via game rule), and their quality and wealth (and therefore rarity and price) depend on that level as well.
 * Artifacts sold by merchants are still better on average, but in a more balanced way. They will be destroyed or replaced after some time if not bought.
 * AI landless adventurers will regularly buy and sell artifacts as well.
+* Merchant rulers can also buy and sell artifacts while visiting holdings, and AI merchant rulers will regularly do so as well.
 
-Since the original vanilla event chain can't be changed without a significant compatibility sacrifice, this mod disables the artifact trading options in the vanilla chain and adds an entirely new chain, reachable via a new option of the **Visit Holding** decision.
+Since the original vanilla event chain can't be changed without a significant compatibility sacrifice, this mod disables the artifact trading options in the vanilla chain and adds an entirely new chain, reachable via a new option of the **Visit Holding** decision of both landless adventurers and merchant rulers.
 
 These improvements are enabled by default but can also be disabled via game rules.
 
@@ -122,7 +123,7 @@ AI rulers will regularly initiate buy and sell artifact interactions with other 
 For added realism and also to improve performance on lower-end machines, whether a character is considered to be a valid buyer or seller is determined by the **Valid Buyers or Sellers** game rule. It has the following settings:
 
 * **Same and Neighboring Realms**: Characters in the same and neighboring realms (less buyers or sellers, better performance and realism).
-* **Within Trading Range**: Characters in the same and neighboring realms, and foreign rulers within a dynamic trading range depending on rank (smallest for counts, largest for emperors), measured as the distance between capitals. This is the default setting.
+* **Within Trading Range**: Characters in the same and neighboring realms, and foreign rulers within a dynamic trading range depending on rank (smallest for counts, largest for emperors), measured as the distance between capitals. Landless adventurers always have the smallest trading range, and merchant rulers the largest. This is the default setting.
 * **All Characters**: All characters within diplomatic range (more buyers or sellers, worse performance and realism).
 
 The AI uses a slightly different version of the above due to engine limitations.
