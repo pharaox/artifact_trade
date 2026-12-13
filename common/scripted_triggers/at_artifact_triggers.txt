@@ -182,66 +182,8 @@ at_has_artifact_succession_title_trigger = {
 }
 
 at_is_religion_relic_trigger = {
-	OR = {
-		AND = {
-			exists = $ARTIFACT$.var:relic_religion
-			has_religion = $ARTIFACT$.var:relic_religion
-		}
-		AND = {
-			exists = $ARTIFACT$.var:relic
-			at_has_artifact_relic_flag_religion_trigger = { ARTIFACT = $ARTIFACT$ }
-		}
-	}
-}
-
-at_has_artifact_relic_flag_religion_trigger = {
-	trigger_if = {
-		limit = { $ARTIFACT$.var:relic = flag:christian }
-		has_religion = religion:christianity_religion
-	}
-	trigger_else_if = {
-		limit = { $ARTIFACT$.var:relic = flag:islamic }
-		has_religion = religion:islam_religion
-	}
-	trigger_else_if = {
-		limit = { $ARTIFACT$.var:relic = flag:buddhism }
-		has_religion = religion:buddhism_religion
-	}
-	trigger_else_if = {
-		limit = { $ARTIFACT$.var:relic = flag:zoroastr }
-		has_religion = religion:zoroastrianism_religion
-	}
-	trigger_else_if = {
-		limit = { $ARTIFACT$.var:relic = flag:jainism }
-		has_religion = religion:jainism_religion
-	}
-	trigger_else_if = {
-		limit = { $ARTIFACT$.var:relic = flag:judaism }
-		has_religion = religion:judaism_religion
-	}
-	trigger_else_if = {
-		limit = { $ARTIFACT$.var:relic = flag:germanic }
-		has_religion = religion:germanic_religion
-	}
-	trigger_else_if = {
-		limit = { $ARTIFACT$.var:relic = flag:slavic }
-		has_religion = religion:slavic_religion
-	}
-	trigger_else_if = {
-		limit = { $ARTIFACT$.var:relic = flag:boog }
-		has_religion = religion:west_african_roog_religion
-	}
-	trigger_else_if = {
-		limit = { $ARTIFACT$.var:relic = flag:hinduism }
-		has_religion = religion:hinduism_religion
-	}
-	trigger_else_if = {
-		limit = { $ARTIFACT$.var:relic = flag:finno_ugric_religion }
-		has_religion = religion:finno_ugric_religion
-	}
-	trigger_else = {
-		always = no
-	}
+	exists = $ARTIFACT$.var:relic_religion
+	has_religion = $ARTIFACT$.var:relic_religion
 }
 
 at_can_equip_and_benefit_from_artifact_trigger = {

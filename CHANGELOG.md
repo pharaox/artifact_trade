@@ -11,6 +11,10 @@
 
 * Merchants now always have the largest trading range.
 
+### Bug Fixes
+
+* Fixed errors when checking the religion of relics.
+
 ### Compatibility
 
 * Pyrates goods artifacts are still unsellable with Pyrates 1.2.2.
