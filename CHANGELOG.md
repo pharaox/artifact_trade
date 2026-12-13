@@ -1,5 +1,11 @@
 # Changelog
 
+## Version 0.19.2
+
+### Compatibility
+
+* Pyrates goods artifacts are still unsellable with Pyrates 1.2.2.
+
 ## Version 0.19.1
 
 ### Compatibility

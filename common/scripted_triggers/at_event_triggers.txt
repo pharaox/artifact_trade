@@ -60,6 +60,7 @@ at_is_unsellable_artifact_trigger = {
 		has_variable = bunga_mas_created_by
 		has_variable = artifact_prevent_transfer
 		has_variable = pyr_goods_type
+		has_variable = pyr_goods_trade_good
 	}
 }
 
