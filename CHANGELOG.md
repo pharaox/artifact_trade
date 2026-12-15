@@ -6,6 +6,8 @@
 
 * Added the "Buy & Sell Artifacts" event chain to the "Visit Holding" decision for merchants.
 * Disabled buying arms and armor from the blacksmith in the merchants' vanilla "Visit Holding" event chain in favor of the new chain.
+* Craftsmen are now also available in large enough settlements, and in holdings with an entrepot, trade post, Feast Halls, or Wantilans district.
+* Tribal holdings now need only half the prosperity of other non-city holdings to have craftsmen.
 
 ### Balance
 
