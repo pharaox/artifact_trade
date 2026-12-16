@@ -295,7 +295,7 @@ at_decision_events.1010 = {
 			base = 100
 			modifier = {
 				exists = scope:been_to_weaponsmith
-				factor = 0.5
+				factor = 0 # Avoid reaching the event recursion limit
 			}
 		}
 	}
@@ -336,7 +336,7 @@ at_decision_events.1010 = {
 			base = 100
 			modifier = {
 				exists = scope:been_to_armorer
-				factor = 0.5
+				factor = 0 # Avoid reaching the event recursion limit
 			}
 		}
 	}
@@ -377,7 +377,7 @@ at_decision_events.1010 = {
 			base = 100
 			modifier = {
 				exists = scope:been_to_jeweler
-				factor = 0.5
+				factor = 0 # Avoid reaching the event recursion limit
 			}
 		}
 	}

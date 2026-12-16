@@ -18,6 +18,8 @@
 
 * Fixed errors when checking the religion of relics.
 * Fixed haggling not affecting whether AI visitors sell an artifact.
+* Fixed merchants selling their company charters to peddlers.
+* Fixed AI visitors sometimes going back to the same craftsmen until the game stops the visit.
 
 ### Compatibility
 
