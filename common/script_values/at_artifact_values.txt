@@ -1167,6 +1167,22 @@ at_buy_artifact_ai_accept_value = {
 		add = at_ai_positive_merchant_impact_value
 	}
 
+	# Landless adventurers and merchant rulers are more willing to sell to merchants
+	if = {
+		limit = {
+			scope:seller = {
+				OR = {
+					is_landless_adventurer = yes
+					is_landless_merchant = yes
+				}
+			}
+			scope:actor = {
+				has_variable = at_merchant_type
+			}
+		}
+		add = at_ai_positive_laamp_impact_value
+	}
+
 	# Opinion of actor
 	add = {
 		value = scope:opinion_of_actor
@@ -1393,6 +1409,20 @@ at_sell_artifact_ai_accept_value = {
 		add = at_ai_positive_merchant_impact_value
 	}
 
+	# Landless adventurers and merchant rulers are more willing to buy from merchants
+	if = {
+		limit = {
+			OR = {
+				is_landless_adventurer = yes
+				is_landless_merchant = yes
+			}
+			scope:actor = {
+				has_variable = at_merchant_type
+			}
+		}
+		add = at_ai_positive_laamp_impact_value
+	}
+
 	# Opinion of actor
 	add = {
 		value = scope:opinion_of_actor
@@ -1555,10 +1585,13 @@ at_buy_artifact_ai_will_do_value = {
 		add = at_ai_positive_wealth_impact_value
 	}
 
-	# Landless adventurers are more willing to buy from merchants
+	# Landless adventurers and merchant rulers are more willing to buy from merchants
 	if = {
 		limit = {
-			is_landless_adventurer = yes
+			OR = {
+				is_landless_adventurer = yes
+				is_landless_merchant = yes
+			}
 			scope:seller = {
 				has_variable = at_merchant_type
 			}
@@ -1685,16 +1718,21 @@ at_sell_artifact_ai_will_do_value = {
 		add = at_ai_negative_wealth_impact_value
 	}
 
-	# Landless adventurers are more willing to sell to merchants
+	# Landless adventurers and merchant rulers are more willing to sell to merchants
 	if = {
 		limit = {
-			is_landless_adventurer = yes
+			OR = {
+				is_landless_adventurer = yes
+				is_landless_merchant = yes
+			}
 			scope:buyer = {
 				has_variable = at_merchant_type
 			}
 		}
-		add = at_ai_positive_laamp_impact_value
-		multiply = at_attempted_artifact_haggle_multiplier
+		add = {
+			value = at_ai_positive_laamp_impact_value
+			multiply = at_attempted_artifact_haggle_multiplier
+		}
 	}
 
 	# Opinion of buyer

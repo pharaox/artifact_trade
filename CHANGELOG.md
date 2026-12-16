@@ -12,10 +12,12 @@
 ### Balance
 
 * Merchants now always have the largest trading range.
+* AI merchant rulers are now more willing to buy and sell artifacts while visiting holdings, like landless adventurers.
 
 ### Bug Fixes
 
 * Fixed errors when checking the religion of relics.
+* Fixed haggling not affecting whether AI visitors sell an artifact.
 
 ### Compatibility
 
