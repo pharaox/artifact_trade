@@ -1,0 +1,20 @@
+CK3: 1.21.2, mod: 0.20.0
+
+Artifact bought: 13
+- weaponsmith: 3
+- armorer: 4
+- jeweler: 6
+Artifact sold: 115
+- peddler: 115
+Artifact destroyed: 31
+- aniconist: 0
+
+Visiting holding: 297
+Visiting holding to trade artifacts: 483
+
+Attempting artifact haggle: 125
+Selling artifact via outraged partner: 5
+
+Creating artifact: 2058
+Destroying artifact: 1658
+
