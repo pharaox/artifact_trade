@@ -34,6 +34,7 @@ window = {
 
 			blockoverride "button_close" {
 				onclick = "[GetVariableSystem.Set('at_find_artifacts_window_visible', 'no')]"
+				onclick = "[GetVariableSystem.Clear('at_artifact_name_search')]"
 				onclick = "[GetScriptedGui('at_artifacts_window_close_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			}
 		}
@@ -61,13 +62,10 @@ window = {
 				min_width = 640
 
 				blockoverride "scrollbox_content" {
-					vbox = {
-						datamodel = "[GetPlayer.MakeScope.GetList('at_artifacts_window_artifacts')]"
-						layoutpolicy_horizontal = expanding
-						visible = "[GetScriptedGui('at_artifacts_window_artifacts_gui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-
-						item = {
+					at_artifact_results = {
+						blockoverride "artifact_row" {
 							at_widget_find_artifacts_list_item = {
+								using = AT_ArtifactNameMatch
 								layoutpolicy_horizontal = expanding
 								size = { 600 90 }
 							}
@@ -77,7 +75,7 @@ window = {
 
 				blockoverride "scrollbox_empty" {
 					layoutpolicy_vertical = expanding
-					visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('at_artifacts_window_artifacts'))]"
+					visible = "[EqualTo_int32(PdxGuiWidget.AccessParent.FindChild('at_artifact_results').CountVisibleChildren, '(int32)0')]"
 					text = "AT_NO_ARTIFACTS_FOUND"
 				}
 			}
