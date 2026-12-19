@@ -7,7 +7,6 @@
 
 		at_artifacts_window_get_all_artifacts_effect = yes
 		at_artifacts_window_get_filtered_artifacts_effect = yes
-		at_artifacts_window_get_sorted_artifacts_effect = yes
 
 		remove_variable = at_artifacts_window_is_getting_artifacts
 	}
@@ -91,7 +90,8 @@ at_artifacts_window_get_all_artifacts_effect = {
 
 at_artifacts_window_get_filtered_artifacts_effect = {
 	clear_variable_list = at_artifacts_window_filtered_artifacts
-	every_in_list = {
+	clear_variable_list = at_artifacts_window_artifacts
+	ordered_in_list = {
 		variable = at_artifacts_window_all_artifacts
 		limit = {
 			# Filter by rarity
@@ -783,19 +783,6 @@ at_artifacts_window_get_filtered_artifacts_effect = {
 			}
 		}
 
-		ROOT = {
-			add_to_variable_list = {
-				name = at_artifacts_window_filtered_artifacts
-				target = PREV
-			}
-		}
-	}
-}
-
-at_artifacts_window_get_sorted_artifacts_effect = {
-	clear_variable_list = at_artifacts_window_artifacts
-	ordered_in_list = {
-		variable = at_artifacts_window_filtered_artifacts
 		order_by = {
 			# Apply sort option
 			if = {
@@ -823,13 +810,23 @@ at_artifacts_window_get_sorted_artifacts_effect = {
 				multiply = -1
 			}
 		}
-		max = ROOT.at_artifacts_window_max_count_value
-		check_range_bounds = no
-
 		ROOT = {
+			# Keep the full sorted list for name searches and a limited list for browsing.
 			add_to_variable_list = {
-				name = at_artifacts_window_artifacts
+				name = at_artifacts_window_filtered_artifacts
 				target = PREV
+			}
+			if = {
+				limit = {
+					variable_list_size = {
+						name = at_artifacts_window_filtered_artifacts
+						value <= ROOT.at_artifacts_window_max_count_value
+					}
+				}
+				add_to_variable_list = {
+					name = at_artifacts_window_artifacts
+					target = PREV
+				}
 			}
 		}
 	}

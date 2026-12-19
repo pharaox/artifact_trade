@@ -37,6 +37,7 @@ window = {
 
 			blockoverride "button_close" {
 				onclick = "[GetVariableSystem.Set('at_artifacts_window_visible', 'no')]"
+				onclick = "[GetVariableSystem.Clear('at_artifact_name_search')]"
 				onclick = "[GetScriptedGui('at_artifacts_window_close_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			}
 		}
@@ -55,13 +56,10 @@ window = {
 				size = { 640 700 }
 
 				blockoverride "scrollbox_content" {
-					vbox = {
-						datamodel = "[GetPlayer.MakeScope.GetList('at_artifacts_window_artifacts')]"
-						layoutpolicy_horizontal = expanding
-						visible = "[GetScriptedGui('at_artifacts_window_artifacts_gui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-
-						item = {
+					at_artifact_results = {
+						blockoverride "artifact_row" {
 							at_widget_artifacts_list_item = {
+								using = AT_ArtifactNameMatch
 								layoutpolicy_horizontal = expanding
 								size = { 600 90 }
 							}
@@ -71,7 +69,7 @@ window = {
 
 				blockoverride "scrollbox_empty" {
 					layoutpolicy_vertical = expanding
-					visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('at_artifacts_window_artifacts'))]"
+					visible = "[EqualTo_int32(PdxGuiWidget.AccessParent.FindChild('at_artifact_results').CountVisibleChildren, '(int32)0')]"
 					text = "AT_NO_ARTIFACTS_FOUND"
 				}
 			}
@@ -286,7 +284,23 @@ window = {
 	}
 }
 
+template AT_ArtifactNameMatch {
+	visible = "[Or(StringIsEmpty(GetVariableSystem.Get('at_artifact_name_search')), Or(EqualTo_string(Scope.Artifact.GetNameNoTooltip, GetVariableSystem.Get('at_artifact_name_search')), Or(EqualTo_string(Scope.Artifact.GetNameNoTooltip, Concatenate(TrimBackChars(Scope.Artifact.GetNameNoTooltip, 'aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrRsStTuUvVwWxXyYzZаАбБвВгГдДеЕжЖзЗиИйЙкКлЛмМнНоОпПрРсСтТуУфФхХцЦчЧшШщЩъЪыЫьЬэЭюЮяЯёЁ'), GetVariableSystem.Get('at_artifact_name_search'))), Or(EqualTo_string(TrimBackChars(Scope.Artifact.GetNameNoTooltip, GetVariableSystem.Get('at_artifact_back')), Concatenate(TrimBackChars(TrimBackChars(Scope.Artifact.GetNameNoTooltip, GetVariableSystem.Get('at_artifact_back')), 'aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrRsStTuUvVwWxXyYzZаАбБвВгГдДеЕжЖзЗиИйЙкКлЛмМнНоОпПрРсСтТуУфФхХцЦчЧшШщЩъЪыЫьЬэЭюЮяЯёЁ'), GetVariableSystem.Get('at_artifact_name_search'))), Or(EqualTo_string(TrimFront(TrimFrontChars(Scope.Artifact.GetNameNoTooltip, TrimBackChars(Scope.Artifact.GetNameNoTooltip, 'aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrRsStTuUvVwWxXyYzZаАбБвВгГдДеЕжЖзЗиИйЙкКлЛмМнНоОпПрРсСтТуУфФхХцЦчЧшШщЩъЪыЫьЬэЭюЮяЯёЁ '))), GetVariableSystem.Get('at_artifact_name_search')), Or(EqualTo_string(TrimBack(TrimBackChars(TrimFront(TrimFrontChars(Scope.Artifact.GetNameNoTooltip, TrimBackChars(Scope.Artifact.GetNameNoTooltip, 'aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrRsStTuUvVwWxXyYzZаАбБвВгГдДеЕжЖзЗиИйЙкКлЛмМнНоОпПрРсСтТуУфФхХцЦчЧшШщЩъЪыЫьЬэЭюЮяЯёЁ '))), 'aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrRsStTuUvVwWxXyYzZаАбБвВгГдДеЕжЖзЗиИйЙкКлЛмМнНоОпПрРсСтТуУфФхХцЦчЧшШщЩъЪыЫьЬэЭюЮяЯёЁ')), GetVariableSystem.Get('at_artifact_name_search')), And(Not(StringIsEmpty(TrimFrontChars(TrimBackChars(TrimFront(TrimFrontChars(Scope.Artifact.GetNameNoTooltip, TrimBackChars(Scope.Artifact.GetNameNoTooltip, 'aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrRsStTuUvVwWxXyYzZаАбБвВгГдДеЕжЖзЗиИйЙкКлЛмМнНоОпПрРсСтТуУфФхХцЦчЧшШщЩъЪыЫьЬэЭюЮяЯёЁ '))), GetVariableSystem.Get('at_artifact_back')), GetVariableSystem.Get('at_artifact_front')))), Or(EqualTo_string(TrimFrontChars(TrimBackChars(TrimFront(TrimFrontChars(Scope.Artifact.GetNameNoTooltip, TrimBackChars(Scope.Artifact.GetNameNoTooltip, 'aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrRsStTuUvVwWxXyYzZаАбБвВгГдДеЕжЖзЗиИйЙкКлЛмМнНоОпПрРсСтТуУфФхХцЦчЧшШщЩъЪыЫьЬэЭюЮяЯёЁ '))), GetVariableSystem.Get('at_artifact_back')), GetVariableSystem.Get('at_artifact_front')), TrimFrontChars(GetVariableSystem.Get('at_artifact_name_search'), GetVariableSystem.Get('at_artifact_front'))), EqualTo_string(TrimFrontChars(TrimFrontChars(TrimBackChars(TrimFront(TrimFrontChars(Scope.Artifact.GetNameNoTooltip, TrimBackChars(Scope.Artifact.GetNameNoTooltip, 'aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrRsStTuUvVwWxXyYzZаАбБвВгГдДеЕжЖзЗиИйЙкКлЛмМнНоОпПрРсСтТуУфФхХцЦчЧшШщЩъЪыЫьЬэЭюЮяЯёЁ '))), GetVariableSystem.Get('at_artifact_back')), GetVariableSystem.Get('at_artifact_front')), TrimFrontChars(TrimBackChars('aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrRsStTuUvVwWxXyYzZаАбБвВгГдДеЕжЖзЗиИйЙкКлЛмМнНоОпПрРсСтТуУфФхХцЦчЧшШщЩъЪыЫьЬэЭюЮяЯёЁ', GetVariableSystem.Get('at_artifact_front')), GetVariableSystem.Get('at_artifact_front'))), TrimFrontChars(TrimFrontChars(GetVariableSystem.Get('at_artifact_name_search'), GetVariableSystem.Get('at_artifact_front')), TrimFrontChars(TrimBackChars('aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrRsStTuUvVwWxXyYzZаАбБвВгГдДеЕжЖзЗиИйЙкКлЛмМнНоОпПрРсСтТуУфФхХцЦчЧшШщЩъЪыЫьЬэЭюЮяЯёЁ', GetVariableSystem.Get('at_artifact_front')), GetVariableSystem.Get('at_artifact_front'))))))))))))]"
+}
+
 types at_types_artifacts_window {
+	type at_artifact_results = vbox {
+		name = "at_artifact_results"
+		layoutpolicy_horizontal = expanding
+		visible = "[GetScriptedGui('at_artifacts_window_artifacts_gui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		# Search all filter matches, including names outside the display limit.
+		datamodel = "[GetPlayer.MakeScope.GetList(Select_CString(StringIsEmpty(GetVariableSystem.Get('at_artifact_name_search')), 'at_artifacts_window_artifacts', 'at_artifacts_window_filtered_artifacts'))]"
+
+		item = {
+			block "artifact_row" {}
+		}
+	}
+
 	type at_hbox_artifacts_sort_buttons = hbox {
 		margin_left = 20
 		margin_right = 20
@@ -370,11 +384,13 @@ types at_types_artifacts_window {
 		spacing = 5
 
 		text_single = {
+			visible = "[StringIsEmpty(GetVariableSystem.Get('at_artifact_name_search'))]"
 			text = "AT_SHOW"
 			align = nobaseline
 		}
 
 		dropdown_menu_standard = {
+			visible = "[StringIsEmpty(GetVariableSystem.Get('at_artifact_name_search'))]"
 			datacontext = "[GetScriptedGui('at_artifacts_window_select_max_count_option_gui')]"
 
 			blockoverride "dropdown_size" {
@@ -410,14 +426,22 @@ types at_types_artifacts_window {
 
 			warning_icon = {
 				size = { 25 25 }
-				visible = "[GetScriptedGui('at_artifacts_window_has_non_default_filter_options_gui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[Or(Not(StringIsEmpty(GetVariableSystem.Get('at_artifact_name_search'))), GetScriptedGui('at_artifacts_window_has_non_default_filter_options_gui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
 				tooltip = "CHARACTER_FINDER_FILTER_SET"
 				position = { -3 -5 }
 			}
 		}
 
 		text_single = {
+			visible = "[StringIsEmpty(GetVariableSystem.Get('at_artifact_name_search'))]"
 			text = "AT_ARTIFACTS_COUNT"
+			align = center|nobaseline
+			default_format = "#low"
+		}
+
+		text_single = {
+			visible = "[Not(StringIsEmpty(GetVariableSystem.Get('at_artifact_name_search')))]"
+			text = "[PdxGuiWidget.AccessParent.AccessParent.FindChild('at_artifact_results').CountVisibleChildren] / [GetPlayer.MakeScope.ScriptValue('at_artifacts_window_all_artifacts_count_value')]"
 			align = center|nobaseline
 			default_format = "#low"
 		}
