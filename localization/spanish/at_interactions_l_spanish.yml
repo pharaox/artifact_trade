@@ -26,6 +26,7 @@ at_target_below_max_durability_reason: "[target.GetName] está por debajo de la 
 at_artifact_house_banner_reason: "Este es el Estandarte de la [house|E] de [recipient.GetShortUINamePossessiveNoTooltip]: $VALUE|=+0$"
 at_artifact_succession_title_reason: "[recipient.GetShortUIName|U] posee el título de sucesión de [target.GetName]: $VALUE|=+0$"
 at_artifact_recently_bought_reason: "[recipient.GetShortUIName|U] compró recientemente [target.GetName] y quiere conservarlo: $VALUE|=+0$"
+at_artifact_recently_sold_reason: "[recipient.GetShortUIName|U] vendió recientemente [target.GetName] y no quiere volver a comprarlo: $VALUE|=+0$"
 at_not_enough_gold_reason: "[actor.GetShortUIName|U] no puede permitirse el precio: $VALUE|=+0$"
 at_target_expensive_reason: "[target.GetName] es bastante caro: $VALUE|=+0$"
 at_target_cheap_reason: "[target.GetName] es bastante barato: $VALUE|=+0$"

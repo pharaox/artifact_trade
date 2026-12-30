@@ -53,7 +53,7 @@ at_buy_artifact_interaction = {
 				limit = {
 					this != scope:actor
 					is_alive = yes
-					has_variable = at_merchant_type
+					at_is_craftsman_trigger = yes
 					has_any_artifact = yes
 					at_can_buy_artifact_from_trigger = { PARTY = scope:actor }
 				}
@@ -412,9 +412,9 @@ at_buy_artifact_interaction = {
 			desc = at_recipient_rich_reason
 		}
 
-		# Merchants are more willing to sell
+		# Craftsmen are more willing to sell
 		modifier = {
-			has_variable = at_merchant_type
+			at_is_craftsman_trigger = yes
 			add = at_ai_positive_merchant_impact_value
 			desc = at_recipient_merchant_reason
 		}
@@ -468,15 +468,19 @@ at_buy_artifact_interaction = {
 	ai_targets = {
 		ai_recipients = self # Redirect to a nearby merchant
 		ai_recipients = liege
+		ai_recipients = suzerain
 	}
 	ai_targets = {
 		ai_recipients = vassals
+		ai_recipients = tributaries
 		max = 10
 	}
 	ai_targets = {
 		ai_recipients = peer_vassals
 		ai_recipients = neighboring_rulers
+		ai_recipients = neighboring_rulers_including_tributary_borders
 		ai_recipients = nearby_domicile_owners
+		ai_recipients = domicile_location_neighboring_top_rulers
 		max = 10
 	}
 	ai_targets = {

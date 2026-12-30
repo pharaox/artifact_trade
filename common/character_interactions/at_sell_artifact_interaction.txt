@@ -52,7 +52,7 @@ at_sell_artifact_interaction = {
 				list = potential_recipients
 				limit = {
 					this != scope:actor
-					var:at_merchant_type ?= flag:peddler
+					at_is_peddler_trigger = yes
 					at_can_own_artifacts_trigger = yes
 					at_can_sell_artifact_to_trigger = { PARTY = scope:actor }
 				}
@@ -262,6 +262,16 @@ at_sell_artifact_interaction = {
 			desc = at_recipient_at_war_reason
 		}
 
+		# Artifact recently sold
+		modifier = {
+			scope:target = {
+				var:at_artifact_recently_bought ?= scope:recipient
+			}
+			NOT = { has_variable = at_merchant_type }
+			add = -100
+			desc = at_artifact_recently_sold_reason
+		}
+
 		# Artifact QWA (rarity)
 		modifier = {
 			add = {
@@ -418,7 +428,7 @@ at_sell_artifact_interaction = {
 
 		# Peddlers are more willing to buy
 		modifier = {
-			var:at_merchant_type ?= flag:peddler
+			at_is_peddler_trigger = yes
 			add = at_ai_positive_merchant_impact_value
 			desc = at_recipient_merchant_reason
 		}
@@ -462,15 +472,19 @@ at_sell_artifact_interaction = {
 	ai_targets = {
 		ai_recipients = self # Redirect to a nearby merchant
 		ai_recipients = liege
+		ai_recipients = suzerain
 	}
 	ai_targets = {
 		ai_recipients = vassals
+		ai_recipients = tributaries
 		max = 10
 	}
 	ai_targets = {
 		ai_recipients = peer_vassals
 		ai_recipients = neighboring_rulers
+		ai_recipients = neighboring_rulers_including_tributary_borders
 		ai_recipients = nearby_domicile_owners
+		ai_recipients = domicile_location_neighboring_top_rulers
 		max = 10
 	}
 	ai_targets = {

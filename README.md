@@ -100,9 +100,15 @@ The *base artifact prices* in this mod correspond to the destroy prices in CK3 1
 * Multiply by `0.5 + 0.5 * (durability / max_durability)`
 * If the artifact is unique, multiply by 3
 
-Actual trades are settled at the *bid price* (buyer's price) if the initiating party is the seller, and the *ask price* (seller's price), if the initiating party is the buyer. These prices are calculated by multiplying the base price by a factor depending on AI greed, and an additional "profit margin" of 50% for the ask price if the initiating party is the player. As a result, the player can never sell or destroy an artifact at a price higher than the one they bought it. This is done to prevent exploits, and to make it a bit more challenging for the player to use the trading system to their advantage.
+Actual trades are settled at the *bid price* (buyer's price) if the initiating party is the seller, and the *ask price* (seller's price), if the initiating party is the buyer. These prices are calculated by multiplying the base price by several factors:
 
-For consistency with vanilla's **Destroy Artifact**, ask prices are never lower than the artifact destroy value. Also, tribal characters both offer and demand lower prices to reflect their scarcity of gold and for consistency with other vanilla features - 20% lower if one party is tribal, and 40% lower if both parties are tribal.
+* The other party's greed: greedy characters ask for more and offer less, and generous characters ask for less and offer more. Prices are multiplied or divided by up to 1.1.
+* Tribal, wanua, nomadic, or herder governments: characters with such governments both offer and demand lower prices to reflect their scarcity of gold and for consistency with other vanilla features. Prices are divided by 1.2 for each party of the trade that has such a government.
+* The player's "profit margin": if the initiating party is the player, prices are multiplied by 1.1 when buying, and divided by 1.1 when selling.
+
+All factors work in the same way in both directions, by multiplying or dividing the price by the same number. As a result, the player can't make a profit by buying an artifact and selling it back to the same character, or to another character in the same conditions. The player can only make a profit by finding good deals, for example by buying from generous or tribal characters and selling to others. This is done to prevent exploits, and to make it a bit more challenging for the player to use the trading system to their advantage.
+
+For consistency with vanilla's **Destroy Artifact**, ask prices are never lower than the artifact destroy value.
 
 ### AI Willingness to Buy or Sell
 
@@ -114,7 +120,7 @@ In addition, the AI will never offer to pay more than their *short-term budget* 
 
 The artifact's QWA strongly correlates with rarity. When selling, you may find it quite hard to find buyers for common artifacts, and progressively easier for artifact of higher rarities. When buying, you may find it quite easy to find sellers for common artifacts, and progressively harder for artifact of higher rarities. You could spend a hook if you have one on a character to increase their willingness to buy or sell.
 
-AI landless adventurers are somewhat more willing to trade artifacts. In addition, craftsmen are much more willing to sell, and peddlers are much more willing to both buy and sell, for consistency with their general willingness to do so in the **Visit Holding** decision event chain.
+AI landless adventurers are somewhat more willing to trade artifacts. In addition, craftsmen are much more willing to sell, and peddlers are much more willing to buy, for consistency with their roles in the **Visit Holding** decision event chain. Craftsmen never buy artifacts, and peddlers never sell them. Other characters are very unwilling to sell an artifact that they bought in the last 2 years, or to buy back an artifact that they sold in the last 2 years.
 
 AI rulers will regularly initiate buy and sell artifact interactions with other AI characters (never the player), and this will sometimes result in actual trades.
 
@@ -123,7 +129,7 @@ AI rulers will regularly initiate buy and sell artifact interactions with other 
 For added realism and also to improve performance on lower-end machines, whether a character is considered to be a valid buyer or seller is determined by the **Valid Buyers or Sellers** game rule. It has the following settings:
 
 * **Same and Neighboring Realms**: Characters in the same and neighboring realms (less buyers or sellers, better performance and realism).
-* **Within Trading Range**: Characters in the same and neighboring realms, and foreign rulers within a dynamic trading range depending on rank (smallest for counts, largest for emperors), measured as the distance between capitals. Landless adventurers always have the smallest trading range, and merchant rulers the largest. This is the default setting.
+* **Within Trading Range**: Characters in the same and neighboring realms, and foreign rulers within a dynamic trading range depending on rank (smallest for counts, largest for emperors), measured as the distance between capitals. Landless adventurers have the smallest trading range, and merchant rulers the largest. If a character is traveling, their trading range is the smallest, and centered on their location, rather than their capital. This is the default setting.
 * **All Characters**: All characters within diplomatic range (more buyers or sellers, worse performance and realism).
 
 The AI uses a slightly different version of the above due to engine limitations.

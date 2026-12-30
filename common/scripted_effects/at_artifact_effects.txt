@@ -122,10 +122,10 @@ at_buy_artifact_effect = {
 		set_owner = scope:buyer
 
 		hidden_effect = {
-			# Mark the artifact as recently bought
+			# Mark the artifact as recently bought from the seller
 			set_variable = {
 				name = at_artifact_recently_bought
-				value = yes
+				value = scope:seller
 				days = 730
 			}
 
