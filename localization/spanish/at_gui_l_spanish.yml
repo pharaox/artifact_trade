@@ -207,4 +207,8 @@
  at_valid_buyer_or_seller: "Comprador o Vendedor Válido"
  at_not_valid_buyer_or_seller: "No Comprador o Vendedor Válido"
 
+ at_diplomatic_range: "El Propietario Está Dentro del Alcance Diplomático"
+ at_within_diplomatic_range: "$in_range_filter$"
+ at_outside_diplomatic_range: "$not_in_range_filter$ o Lugar Sagrado"
+
  at_empty: ""

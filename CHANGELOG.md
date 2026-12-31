@@ -24,6 +24,10 @@
 
 * AI rulers will now also target their suzerain, tributaries, and rulers neighboring them through tributaries or their domicile.
 
+### UI Improvements
+
+* Added an Owner Is Inside Diplomatic Range filter to the Artifact Finder and the buy and sell artifact windows, by @RusianHu.
+
 ## Version 0.20.0
 
 ### Decisions
