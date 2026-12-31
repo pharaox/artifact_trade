@@ -31,7 +31,11 @@ at_artifact_qwa_price_multiplier = 2.5
 at_artifact_unique_price_multiplier = 3
 
 # Artifact price multipliers for the player to limit exploits
-at_artifact_ask_price_player_multiplier = 1.5
+at_artifact_ask_price_player_multiplier = 1.1
+at_artifact_bid_price_player_multiplier = {
+	value = 1
+	divide = at_artifact_ask_price_player_multiplier
+}
 
 # Trading range distance values
 at_squared_distance_small = 22500 # 150 map-pixels, same as vanilla

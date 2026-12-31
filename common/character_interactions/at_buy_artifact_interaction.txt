@@ -21,6 +21,7 @@ at_buy_artifact_interaction = {
 
 	target_type = artifact
 	target_filter = recipient_artifacts
+	show_all_targets = no
 
 	greeting = positive
 	send_name = at_buy_artifact_interaction
@@ -52,7 +53,7 @@ at_buy_artifact_interaction = {
 				limit = {
 					this != scope:actor
 					is_alive = yes
-					has_variable = at_merchant_type
+					at_is_craftsman_trigger = yes
 					has_any_artifact = yes
 					at_can_buy_artifact_from_trigger = { PARTY = scope:actor }
 				}
@@ -411,11 +412,23 @@ at_buy_artifact_interaction = {
 			desc = at_recipient_rich_reason
 		}
 
-		# Merchants are more willing to sell
+		# Craftsmen are more willing to sell
 		modifier = {
-			has_variable = at_merchant_type
+			at_is_craftsman_trigger = yes
 			add = at_ai_positive_merchant_impact_value
 			desc = at_recipient_merchant_reason
+		}
+
+		# Landless adventurers and merchant rulers are more willing to sell to merchants
+		modifier = {
+			OR = {
+				is_landless_adventurer = yes
+				is_landless_merchant = yes
+			}
+			scope:actor = {
+				has_variable = at_merchant_type
+			}
+			add = at_ai_positive_laamp_impact_value
 		}
 
 		# Opinion of buyer
@@ -455,15 +468,19 @@ at_buy_artifact_interaction = {
 	ai_targets = {
 		ai_recipients = self # Redirect to a nearby merchant
 		ai_recipients = liege
+		ai_recipients = suzerain
 	}
 	ai_targets = {
 		ai_recipients = vassals
+		ai_recipients = tributaries
 		max = 10
 	}
 	ai_targets = {
 		ai_recipients = peer_vassals
 		ai_recipients = neighboring_rulers
+		ai_recipients = neighboring_rulers_including_tributary_borders
 		ai_recipients = nearby_domicile_owners
+		ai_recipients = domicile_location_neighboring_top_rulers
 		max = 10
 	}
 	ai_targets = {
@@ -605,9 +622,12 @@ at_buy_artifact_interaction = {
 			add = at_ai_positive_wealth_impact_value
 		}
 
-		# Landless adventurers are more willing to buy from merchants
+		# Landless adventurers and merchant rulers are more willing to buy from merchants
 		modifier = {
-			has_government = landless_adventurer_government
+			OR = {
+				is_landless_adventurer = yes
+				is_landless_merchant = yes
+			}
 			scope:recipient = {
 				has_variable = at_merchant_type
 			}

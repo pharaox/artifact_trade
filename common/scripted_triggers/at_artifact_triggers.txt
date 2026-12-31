@@ -12,6 +12,10 @@ at_can_sell_artifact_to_trigger = {
 		at_has_aniconist_faith_trigger = no
 	}
 	custom_description = {
+		text = "at_craftsmen_wont_buy_artifacts_tt"
+		at_is_craftsman_trigger = no
+	}
+	custom_description = {
 		text = "at_not_enough_short_term_gold_tt"
 		at_short_term_gold_value > 1
 	}
@@ -22,6 +26,34 @@ at_can_buy_artifact_from_trigger = {
 	custom_description = {
 		text = "at_aniconists_wont_trade_artifacts"
 		at_has_aniconist_faith_trigger = no
+	}
+	custom_description = {
+		text = "at_peddlers_wont_sell_artifacts_tt"
+		at_is_peddler_trigger = no
+	}
+}
+
+# Checks if the character is a merchant that sells artifacts
+at_is_craftsman_trigger = {
+	OR = {
+		var:at_merchant_type ?= flag:weaponsmith
+		var:at_merchant_type ?= flag:armorer
+		var:at_merchant_type ?= flag:jeweler
+	}
+}
+
+# Checks if the character is a merchant that buys artifacts
+at_is_peddler_trigger = {
+	var:at_merchant_type ?= flag:peddler
+}
+
+# Checks if the character has a government with lower artifact prices
+at_is_lower_prices_government_trigger = {
+	OR = {
+		government_has_flag = government_is_tribal
+		government_has_flag = government_is_wanua
+		government_has_flag = government_is_nomadic
+		government_has_flag = government_is_herder
 	}
 }
 
@@ -182,66 +214,8 @@ at_has_artifact_succession_title_trigger = {
 }
 
 at_is_religion_relic_trigger = {
-	OR = {
-		AND = {
-			exists = $ARTIFACT$.var:relic_religion
-			has_religion = $ARTIFACT$.var:relic_religion
-		}
-		AND = {
-			exists = $ARTIFACT$.var:relic
-			at_has_artifact_relic_flag_religion_trigger = { ARTIFACT = $ARTIFACT$ }
-		}
-	}
-}
-
-at_has_artifact_relic_flag_religion_trigger = {
-	trigger_if = {
-		limit = { $ARTIFACT$.var:relic = flag:christian }
-		has_religion = religion:christianity_religion
-	}
-	trigger_else_if = {
-		limit = { $ARTIFACT$.var:relic = flag:islamic }
-		has_religion = religion:islam_religion
-	}
-	trigger_else_if = {
-		limit = { $ARTIFACT$.var:relic = flag:buddhism }
-		has_religion = religion:buddhism_religion
-	}
-	trigger_else_if = {
-		limit = { $ARTIFACT$.var:relic = flag:zoroastr }
-		has_religion = religion:zoroastrianism_religion
-	}
-	trigger_else_if = {
-		limit = { $ARTIFACT$.var:relic = flag:jainism }
-		has_religion = religion:jainism_religion
-	}
-	trigger_else_if = {
-		limit = { $ARTIFACT$.var:relic = flag:judaism }
-		has_religion = religion:judaism_religion
-	}
-	trigger_else_if = {
-		limit = { $ARTIFACT$.var:relic = flag:germanic }
-		has_religion = religion:germanic_religion
-	}
-	trigger_else_if = {
-		limit = { $ARTIFACT$.var:relic = flag:slavic }
-		has_religion = religion:slavic_religion
-	}
-	trigger_else_if = {
-		limit = { $ARTIFACT$.var:relic = flag:boog }
-		has_religion = religion:west_african_roog_religion
-	}
-	trigger_else_if = {
-		limit = { $ARTIFACT$.var:relic = flag:hinduism }
-		has_religion = religion:hinduism_religion
-	}
-	trigger_else_if = {
-		limit = { $ARTIFACT$.var:relic = flag:finno_ugric_religion }
-		has_religion = religion:finno_ugric_religion
-	}
-	trigger_else = {
-		always = no
-	}
+	exists = $ARTIFACT$.var:relic_religion
+	has_religion = $ARTIFACT$.var:relic_religion
 }
 
 at_can_equip_and_benefit_from_artifact_trigger = {

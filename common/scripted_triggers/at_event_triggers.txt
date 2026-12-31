@@ -6,16 +6,26 @@
 				NOT = { has_game_rule = at_craftsmen_holdings_city }
 			}
 			OR = {
-				county ?= { development_level >= at_craftsmen_min_development_level_value }
+				# Prosperity, lower for tribal holdings
+				AND = {
+					exists = county
+					county.prosperity_level >= at_craftsmen_min_development_level_value
+				}
 
-				# Buildings
-				# Economy
-				has_building_or_higher = common_tradeport_01
-				has_building_or_higher = caravanserai_01
+				# Settlement size
+				province_size_level >= at_craftsmen_min_province_size_level_value
+
+				# Districts
+				province_has_district = guild_district
+				province_has_district = market_district
+				province_has_district = port_district
+				province_has_district = entrepot_location_district
+				has_trade_post_district = yes
 				# Tribal
-				has_building_or_higher = market_villages_01
+				province_has_district = tribal_economy_prestige_district
+				province_has_district = tribal_wanua_district
 				# Special
-				has_special_building = yes
+				has_special_district = yes
 
 				# Domicile buildings
 				any_province_domicile = {
@@ -55,8 +65,10 @@ at_is_unsellable_artifact_trigger = {
 		has_variable = 1025_treasure_map
 		has_variable = is_tribute_mission_artifact
 		has_variable = bunga_mas_created_by
+		has_variable = charter_patron
 		has_variable = artifact_prevent_transfer
 		has_variable = pyr_goods_type
+		has_variable = pyr_goods_trade_good
 	}
 }
 

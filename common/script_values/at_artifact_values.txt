@@ -667,6 +667,29 @@ at_artifact_ask_price_value = {
 		desc = at_artifact_price_min_desc
 	}
 
+	# Make it higher for the player
+	if = {
+		limit = {
+			scope:actor = { is_ai = no }
+		}
+		multiply = {
+			value = at_artifact_ask_price_player_multiplier
+			desc = at_artifact_ask_price_player_desc
+		}
+	}
+
+	# Adjust for tribal rulers
+	multiply = {
+		value = at_artifact_price_tribal_multiplier
+		desc = at_artifact_price_tribal_desc
+	}
+
+	# Seller personality multiplier (1 / 1.1 to 1.1 based on ai_greed)
+	multiply = {
+		value = scope:seller.at_artifact_price_greed_multiplier
+		desc = at_artifact_ask_price_ai_greed_desc
+	}
+
 	# Set destroy artifact gold value as minimum to prevent exploits
 	if = {
 		limit = {
@@ -686,32 +709,6 @@ at_artifact_ask_price_value = {
 		}
 	}
 
-	# Make it higher for the player
-	if = {
-		limit = {
-			scope:actor = { is_ai = no }
-		}
-		multiply = {
-			value = at_artifact_ask_price_player_multiplier
-			desc = at_artifact_ask_price_player_desc
-		}
-	}
-
-	# Adjust for tribal rulers
-	multiply = {
-		value = at_artifact_price_tribal_multiplier
-		desc = at_artifact_price_tribal_desc
-	}
-
-	# Seller personality multiplier (0.8 to 1.2 based on ai_greed)
-	# Chosen so that 0.8 * 1.5 = 1.2
-	multiply = {
-		value = scope:seller.ai_greed
-		multiply = 0.002
-		add = 1
-		desc = at_artifact_ask_price_ai_greed_desc
-	}
-
 	add = at_custom_artifact_ask_price_value
 	multiply = at_custom_artifact_ask_price_multiplier
 
@@ -723,6 +720,7 @@ at_artifact_ask_price_value = {
 }
 
 # Artifact bid price. Calculated by multiplying the base price by several multipliers:
+# - at_artifact_bid_price_player_multiplier if scope:actor is human
 # - a scope:buyer personality multiplier based on ai_greed
 at_artifact_bid_price_value = {
 	# QWA
@@ -757,17 +755,27 @@ at_artifact_bid_price_value = {
 		desc = at_artifact_price_min_desc
 	}
 
+	# Make it lower for the player
+	if = {
+		limit = {
+			scope:actor = { is_ai = no }
+		}
+		multiply = {
+			value = at_artifact_bid_price_player_multiplier
+			desc = at_artifact_bid_price_player_desc
+		}
+	}
+
 	# Adjust for tribal rulers
 	multiply = {
 		value = at_artifact_price_tribal_multiplier
 		desc = at_artifact_price_tribal_desc
 	}
 
-	# Buyer personality multiplier (0.8 to 1.2 based on ai_greed)
+	# Buyer personality multiplier (1 / 1.1 to 1.1 based on ai_greed)
 	multiply = {
-		value = scope:buyer.ai_greed
-		multiply = -0.002
-		add = 1
+		value = 1
+		divide = scope:buyer.at_artifact_price_greed_multiplier
 		desc = at_artifact_bid_price_ai_greed_desc
 	}
 
@@ -829,11 +837,18 @@ at_destroy_artifact_gold_value = {
 		}
 		multiply = 0.1
 	}
+	# Nerf it a bit less for Merchants
+	else_if = {
+		limit = {
+			scope:actor = { is_landless_merchant = yes }
+		}
+		multiply = 0.5
+	}
 
-	# Adjust for tribal rulers
+	# Adjust for rulers with a lower prices government
 	if = {
 		limit = {
-			scope:actor = { government_has_flag = government_is_tribal }
+			scope:actor = { at_is_lower_prices_government_trigger = yes }
 		}
 		multiply = 0.6
 	}
@@ -886,6 +901,7 @@ at_artifact_durability_multiplier = {
 }
 
 at_artifact_price_tribal_multiplier = {
+	value = 1
 	# Determine party (buyer or seller)
 	if = {
 		limit = {
@@ -925,24 +941,37 @@ at_artifact_price_tribal_multiplier = {
 		}
 	}
 
+	# Cheaper for each of the actor and the party with a lower prices government
 	if = {
 		limit = {
-			scope:actor = { government_has_flag = government_is_tribal }
-			scope:party ?= { government_has_flag = government_is_tribal }
+			scope:actor = { at_is_lower_prices_government_trigger = yes }
 		}
-		value = 0.6
+		divide = 1.2
 	}
-	else_if = {
+	if = {
 		limit = {
-			OR = {
-				scope:actor = { government_has_flag = government_is_tribal }
-				scope:party ?= { government_has_flag = government_is_tribal }
-			}
+			scope:party ?= { at_is_lower_prices_government_trigger = yes }
 		}
-		value = 0.8
+		divide = 1.2
 	}
-	else = {
-		value = 1
+}
+
+# Calculates the artifact price multiplier from the character's greed, from 1 / 1.1 to 1.1
+at_artifact_price_greed_multiplier = {
+	value = 1
+	# Dearer with greed
+	multiply = {
+		value = ai_greed
+		min = 0
+		multiply = 0.001
+		add = 1
+	}
+	# Cheaper with generosity
+	divide = {
+		value = ai_greed
+		max = 0
+		multiply = -0.001
+		add = 1
 	}
 }
 
@@ -1150,14 +1179,30 @@ at_buy_artifact_ai_accept_value = {
 		add = at_ai_negative_wealth_impact_value
 	}
 
-	# Merchants are more willing to sell
+	# Craftsmen are more willing to sell
 	if = {
 		limit = {
 			scope:seller = {
-				has_variable = at_merchant_type
+				at_is_craftsman_trigger = yes
 			}
 		}
 		add = at_ai_positive_merchant_impact_value
+	}
+
+	# Landless adventurers and merchant rulers are more willing to sell to merchants
+	if = {
+		limit = {
+			scope:seller = {
+				OR = {
+					is_landless_adventurer = yes
+					is_landless_merchant = yes
+				}
+			}
+			scope:actor = {
+				has_variable = at_merchant_type
+			}
+		}
+		add = at_ai_positive_laamp_impact_value
 	}
 
 	# Opinion of actor
@@ -1209,6 +1254,17 @@ at_sell_artifact_ai_accept_value = {
 			is_at_war = yes
 		}
 		add = -50
+	}
+
+	# Artifact recently sold
+	if = {
+		limit = {
+			scope:artifact = {
+				var:at_artifact_recently_bought ?= scope:buyer
+			}
+			NOT = { has_variable = at_merchant_type }
+		}
+		add = -100
 	}
 
 	# Artifact QWA (rarity)
@@ -1381,9 +1437,23 @@ at_sell_artifact_ai_accept_value = {
 	# Peddlers are more willing to buy
 	if = {
 		limit = {
-			var:at_merchant_type ?= flag:peddler
+			at_is_peddler_trigger = yes
 		}
 		add = at_ai_positive_merchant_impact_value
+	}
+
+	# Landless adventurers and merchant rulers are more willing to buy from merchants
+	if = {
+		limit = {
+			OR = {
+				is_landless_adventurer = yes
+				is_landless_merchant = yes
+			}
+			scope:actor = {
+				has_variable = at_merchant_type
+			}
+		}
+		add = at_ai_positive_laamp_impact_value
 	}
 
 	# Opinion of actor
@@ -1548,10 +1618,13 @@ at_buy_artifact_ai_will_do_value = {
 		add = at_ai_positive_wealth_impact_value
 	}
 
-	# Landless adventurers are more willing to buy from merchants
+	# Landless adventurers and merchant rulers are more willing to buy from merchants
 	if = {
 		limit = {
-			is_landless_adventurer = yes
+			OR = {
+				is_landless_adventurer = yes
+				is_landless_merchant = yes
+			}
 			scope:seller = {
 				has_variable = at_merchant_type
 			}
@@ -1678,16 +1751,21 @@ at_sell_artifact_ai_will_do_value = {
 		add = at_ai_negative_wealth_impact_value
 	}
 
-	# Landless adventurers are more willing to sell to merchants
+	# Landless adventurers and merchant rulers are more willing to sell to merchants
 	if = {
 		limit = {
-			is_landless_adventurer = yes
+			OR = {
+				is_landless_adventurer = yes
+				is_landless_merchant = yes
+			}
 			scope:buyer = {
 				has_variable = at_merchant_type
 			}
 		}
-		add = at_ai_positive_laamp_impact_value
-		multiply = at_attempted_artifact_haggle_multiplier
+		add = {
+			value = at_ai_positive_laamp_impact_value
+			multiply = at_attempted_artifact_haggle_multiplier
+		}
 	}
 
 	# Opinion of buyer
@@ -1727,10 +1805,6 @@ at_attempted_artifact_haggle_multiplier = {
 # Artifact trading range, depends on title tier.
 at_artifact_trading_range_value = {
 	if = {
-		limit = { is_landless_adventurer = yes }
-		value = define:NTaskContract|ADVENTURER_DISTANCE_RESTRICTION
-	}
-	else_if = {
 		limit = {
 			OR = {
 				exists = current_travel_plan
@@ -1738,6 +1812,14 @@ at_artifact_trading_range_value = {
 			}
 		}
 		value = at_squared_distance_small
+	}
+	else_if = {
+		limit = { is_landless_adventurer = yes }
+		value = define:NTaskContract|ADVENTURER_DISTANCE_RESTRICTION
+	}
+	else_if = {
+		limit = { is_landless_merchant = yes }
+		value = at_squared_distance_massive
 	}
 	else = {
 		if = {

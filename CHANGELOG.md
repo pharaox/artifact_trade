@@ -1,5 +1,85 @@
 # Changelog
 
+## Version 0.21.0
+
+### Interactions
+
+* Artifacts can no longer be bought from peddlers or sold to craftsmen, and peddlers are no longer more willing to sell artifacts.
+* AI characters are now unwilling to buy back an artifact that they sold in the last 2 years.
+
+### Balance
+
+* All artifact price factors now work in the same way in both directions, by multiplying or dividing the price by the same number.
+* Artifact prices for the player are now multiplied by 1.1 when buying and divided by 1.1 when selling.
+* Artifact prices are now divided by 1.2 for each party that has a tribal or nomadic government.
+* Artifact prices are now multiplied or divided by up to 1.1 for the recipient's greed.
+* Ask prices are now never lower than the artifact destroy value after applying all other price factors, so that artifacts can't be bought and destroyed for a profit.
+* Traveling merchants now have the smallest trading range, like other traveling characters.
+* Artifact destroy prices are now lower for all characters with a tribal or nomadic government, not only for tribal ones.
+
+### AI
+
+* AI rulers will now also target their suzerain, tributaries, and rulers neighboring them through tributaries or their domicile.
+
+## Version 0.20.0
+
+### Decisions
+
+* Added the "Buy & Sell Artifacts" event chain to the "Visit Holding" decision for merchants.
+* Disabled buying arms and armor from the blacksmith in the merchants' vanilla "Visit Holding" event chain in favor of the new chain.
+* Craftsmen are now also available in large enough settlements, and in holdings with an entrepot, trade post, Feast Halls, or Wantilans district.
+* Tribal holdings now need only half the prosperity of other non-city holdings to have craftsmen.
+
+### Balance
+
+* Merchants now always have the largest trading range.
+* AI merchant rulers are now more willing to buy and sell artifacts while visiting holdings, like landless adventurers.
+
+### Bug Fixes
+
+* Fixed errors when checking the religion of relics.
+* Fixed haggling not affecting whether AI visitors sell an artifact.
+* Fixed merchants selling their company charters to peddlers.
+* Fixed AI visitors sometimes going back to the same craftsmen until the game stops the visit.
+
+### Compatibility
+
+* Pyrates goods artifacts are still unsellable with Pyrates 1.2.2.
+
+## Version 0.19.1
+
+### Compatibility
+
+* Adapted to CK3 1.21.1.
+
+### Localization
+
+* Added English localization for Japanese and Polish.
+
+## Version 0.19.0
+
+### UI Improvements
+
+* Added a Holy Site owner filter to the Artifact Finder for relics enshrined at holy sites, which are shown with the holy site as their owner.
+
+### Bug Fixes
+
+* Fixed errors and missing owner names in the Artifact Finder for relics enshrined at holy sites.
+
+### Compatibility
+
+* Adapted to CK3 1.21.0.
+
+## Version 0.18.1
+
+### Bug Fixes
+
+* Fixed the Sell Artifact interaction opened from the Sell Artifacts window selecting the wrong artifact, which blocked the trade until the original artifact was selected again.
+
+### Compatibility
+
+* Adapted to CK3 1.20.1.
+
 ## Version 0.18.0
 
 ### Compatibility

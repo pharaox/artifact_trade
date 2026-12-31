@@ -6,7 +6,7 @@
 
 With this mod, you can search for artifacts, buy them from other characters, and sell them to other characters. The game doesn't have an artifact trading system, so this mod adds one. Since such a system would not be usable without advanced artifact filtering and sorting, it adds an "artifact finder" as well.
 
-In version 1.9, CK3 enabled destroying of artifacts for gold, however it's fairly limited. No actual trading takes place, you can only destroy, and only common and masterwork artifacts. Furthermore, you can *always* get rid of your artifacts, which undermines the realism.
+Vanilla only lets you destroy artifacts for gold, and only common and masterwork ones, with no actual trading. Furthermore, you can *always* get rid of your artifacts, which undermines the realism.
 
 This mod adds what is missing, and more. The system is balanced so that it does not offer significant advantages to the player. The AI will use it as well, initiating, accepting, or rejecting buy and sell interactions based on a comprehensive estimation of the artifact's usefulness and significance.
 
@@ -30,19 +30,18 @@ In the "Roads to Power" DLC, CK3 added buying and selling artifacts by landless 
 
 * Artifact prices are consistent and based on the above criteria, instead of being somewhat based on rarity but otherwise random.
 * Adventurers and peddlers can only buy artifacts if they can afford them.
-* Artifacts can be bought in all holding types above a certain development level (configurable via game rule), and their quality and wealth (and therefore rarity and price) depend on that level as well.
+* Artifacts can be bought in all holding types above a certain prosperity level or settlement size (configurable via game rule), or with certain districts. Their quality and wealth (and therefore rarity and price) depend on the prosperity level as well.
 * Artifacts sold by merchants are still better on average, but in a more balanced way. They will be destroyed or replaced after some time if not bought.
 * AI landless adventurers will regularly buy and sell artifacts as well.
+* Merchant rulers can also buy and sell artifacts while visiting holdings, and AI merchant rulers will regularly do so as well.
 
-In addition, currently this mod fixes a [vanilla issue](https://forum.paradoxplaza.com/forum/threads/ai-landless-adventurers-are-not-visiting-settlements-if-you-switch-to-any-of-them-you-cant-as-well.1712826/) that prevents AI landless adventurers from visiting holdings.
-
-Since the original vanilla event chain can't be changed without a significant compatibility sacrifice, this mod disables the artifact trading options in the vanilla chain and adds an entirely new chain, reachable via a new option of the **Visit Holding** decision.
+Since the original vanilla event chain can't be changed without a significant compatibility sacrifice, this mod disables the artifact trading options in the vanilla chain and adds an entirely new chain, reachable via a new option of the **Visit Holding** decision of both landless adventurers and merchant rulers.
 
 These improvements are enabled by default but can also be disabled via game rules.
 
 ## Compatibility
 
-The current version is compatible with CK3 1.20. If you are still on CK3 1.19.x, use [version 0.17.1](https://github.com/pharaox/artifact_trade/releases/download/0.17.1/search_and_trade_artifacts-0.17.1.zip) instead.
+The current version is compatible with CK3 1.21. If you are still on CK3 1.20.x, use [version 0.18.1](https://github.com/pharaox/artifact_trade/releases/download/0.18.1/search_and_trade_artifacts-0.18.1.zip) instead.
 
 This mod is compatible with all other mods, including total conversion mods such as AGOT and EK2, except for those few mods that modify the **Inventory** window or the **Destroy Artifact** interaction. If you use such mods, put this mod before them in the load order - you may lose the new **Inventory** window buttons or the **Destroy Artifact** improvements as a result, but everything else should work as expected. The new buttons are also available in the **Artifact Finder** window, so losing them in the **Inventory** window is no big deal.
 
@@ -103,9 +102,15 @@ The *base artifact prices* in this mod correspond to the destroy prices in CK3 1
 * Multiply by `0.5 + 0.5 * (durability / max_durability)`
 * If the artifact is unique, multiply by 3
 
-Actual trades are settled at the *bid price* (buyer's price) if the initiating party is the seller, and the *ask price* (seller's price), if the initiating party is the buyer. These prices are calculated by multiplying the base price by a factor depending on AI greed, and an additional "profit margin" of 50% for the ask price if the initiating party is the player. As a result, the player can never sell or destroy an artifact at a price higher than the one they bought it. This is done to prevent exploits, and to make it a bit more challenging for the player to use the trading system to their advantage.
+Actual trades are settled at the *bid price* (buyer's price) if the initiating party is the seller, and the *ask price* (seller's price), if the initiating party is the buyer. These prices are calculated by multiplying the base price by several factors:
 
-For consistency with vanilla's **Destroy Artifact**, ask prices are never lower than the artifact destroy value. Also, tribal characters both offer and demand lower prices to reflect their scarcity of gold and for consistency with other vanilla features - 20% lower if one party is tribal, and 40% lower if both parties are tribal.
+* The other party's greed: greedy characters ask for more and offer less, and generous characters ask for less and offer more. Prices are multiplied or divided by up to 1.1.
+* Tribal, wanua, nomadic, or herder governments: characters with such governments both offer and demand lower prices to reflect their scarcity of gold and for consistency with other vanilla features. Prices are divided by 1.2 for each party of the trade that has such a government.
+* The player's "profit margin": if the initiating party is the player, prices are multiplied by 1.1 when buying, and divided by 1.1 when selling.
+
+All factors work in the same way in both directions, by multiplying or dividing the price by the same number. As a result, the player can't make a profit by buying an artifact and selling it back to the same character, or to another character in the same conditions. The player can only make a profit by finding good deals, for example by buying from generous or tribal characters and selling to others. This is done to prevent exploits, and to make it a bit more challenging for the player to use the trading system to their advantage.
+
+For consistency with vanilla's **Destroy Artifact**, ask prices are never lower than the artifact destroy value.
 
 ### AI Willingness to Buy or Sell
 
@@ -117,7 +122,7 @@ In addition, the AI will never offer to pay more than their *short-term budget* 
 
 The artifact's QWA strongly correlates with rarity. When selling, you may find it quite hard to find buyers for common artifacts, and progressively easier for artifact of higher rarities. When buying, you may find it quite easy to find sellers for common artifacts, and progressively harder for artifact of higher rarities. You could spend a hook if you have one on a character to increase their willingness to buy or sell.
 
-AI landless adventurers are somewhat more willing to trade artifacts. In addition, craftsmen are much more willing to sell, and peddlers are much more willing to both buy and sell, for consistency with their general willingness to do so in the **Visit Holding** decision event chain.
+AI landless adventurers are somewhat more willing to trade artifacts. In addition, craftsmen are much more willing to sell, and peddlers are much more willing to buy, for consistency with their roles in the **Visit Holding** decision event chain. Craftsmen never buy artifacts, and peddlers never sell them. Other characters are very unwilling to sell an artifact that they bought in the last 2 years, or to buy back an artifact that they sold in the last 2 years.
 
 AI rulers will regularly initiate buy and sell artifact interactions with other AI characters (never the player), and this will sometimes result in actual trades.
 
@@ -126,7 +131,7 @@ AI rulers will regularly initiate buy and sell artifact interactions with other 
 For added realism and also to improve performance on lower-end machines, whether a character is considered to be a valid buyer or seller is determined by the **Valid Buyers or Sellers** game rule. It has the following settings:
 
 * **Same and Neighboring Realms**: Characters in the same and neighboring realms (less buyers or sellers, better performance and realism).
-* **Within Trading Range**: Characters in the same and neighboring realms, and foreign rulers within a dynamic trading range depending on rank (smallest for counts, largest for emperors), measured as the distance between capitals. This is the default setting.
+* **Within Trading Range**: Characters in the same and neighboring realms, and foreign rulers within a dynamic trading range depending on rank (smallest for counts, largest for emperors), measured as the distance between capitals. Landless adventurers have the smallest trading range, and merchant rulers the largest. If a character is traveling, their trading range is the smallest, and centered on their location, rather than their capital. This is the default setting.
 * **All Characters**: All characters within diplomatic range (more buyers or sellers, worse performance and realism).
 
 The AI uses a slightly different version of the above due to engine limitations.
@@ -157,6 +162,7 @@ The **Buy Artifacts** and **Sell Artifacts** interactions might become slow if t
 * [French Translation (by @Pata)](https://steamcommunity.com/sharedfiles/filedetails/?id=2976975086)
 * [Korean Translation (by @Yankee)](https://steamcommunity.com/sharedfiles/filedetails/?id=3353861078)
 * [German Translation (by @finallyciv)](https://steamcommunity.com/sharedfiles/filedetails/?id=3355568022)
+* [Japanese Translation (by @gizocco)](https://steamcommunity.com/sharedfiles/filedetails/?id=3802098805)
 * [GitHub Repository](https://github.com/pharaox/artifact_trade)
 
 Thumbnail Source: [*Herr Dietmar von Aist* from Codex Manesse](https://commons.wikimedia.org/wiki/File:D_v_aist.jpg)

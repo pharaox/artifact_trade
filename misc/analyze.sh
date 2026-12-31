@@ -5,7 +5,7 @@ LOGFILE=debug.log
 # Artifact events
 echo "Artifact bought: $(grep -a "Artifact bought," $LOGFILE | grep -v "AGOT" | wc -l)"
 echo "- weaponsmith: $(grep -a "Artifact bought,.*weaponsmith" $LOGFILE| wc -l)"
-echo "- armorer: $(grep -a "Artifact bought,.*armorer" $LOGFILE | wc -l)"
+echo "- armorer: $(grep -ai "Artifact bought,.*armorer" $LOGFILE | wc -l)"
 echo "- jeweler: $(grep -a "Artifact bought,.*jeweler" $LOGFILE | wc -l)"
 echo "Artifact sold: $(grep -a "Artifact sold," $LOGFILE | grep -v "AGOT" | wc -l)"
 echo "- peddler: $(grep -a "Artifact sold,.*peddler" $LOGFILE | wc -l)"

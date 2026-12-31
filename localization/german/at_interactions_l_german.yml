@@ -26,6 +26,7 @@
  at_artifact_house_banner_reason: "This is [recipient.GetShortUINamePossessiveNoTooltip] [house|E] Banner: $VALUE|=+0$"
  at_artifact_succession_title_reason: "[recipient.GetShortUIName|U] holds the succession title of [target.GetName]: $VALUE|=+0$"
  at_artifact_recently_bought_reason: "[recipient.GetShortUIName|U] recently bought [target.GetName] and wants to keep it: $VALUE|=+0$"
+ at_artifact_recently_sold_reason: "[recipient.GetShortUIName|U] recently sold [target.GetName] and doesn't want to buy it back: $VALUE|=+0$"
  at_not_enough_gold_reason: "[actor.GetShortUIName|U] can't afford the price: $VALUE|=+0$"
  at_target_expensive_reason: "[target.GetName] is quite expensive: $VALUE|=+0$"
  at_target_cheap_reason: "[target.GetName] is quite cheap: $VALUE|=+0$"
