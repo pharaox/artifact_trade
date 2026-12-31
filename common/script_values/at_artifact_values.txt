@@ -690,6 +690,27 @@ at_artifact_ask_price_value = {
 		desc = at_artifact_ask_price_ai_greed_desc
 	}
 
+	# Merchants with artisan experience get better prices
+	if = {
+		limit = {
+			scope:actor = { at_artifact_price_artisan_multiplier > 1 }
+		}
+		multiply = {
+			value = 1
+			divide = scope:actor.at_artifact_price_artisan_multiplier
+			desc = at_artifact_price_buyer_artisan_desc
+		}
+	}
+	if = {
+		limit = {
+			scope:seller = { at_artifact_price_artisan_multiplier > 1 }
+		}
+		multiply = {
+			value = scope:seller.at_artifact_price_artisan_multiplier
+			desc = at_artifact_price_seller_artisan_desc
+		}
+	}
+
 	# Set destroy artifact gold value as minimum to prevent exploits
 	if = {
 		limit = {
@@ -777,6 +798,27 @@ at_artifact_bid_price_value = {
 		value = 1
 		divide = scope:buyer.at_artifact_price_greed_multiplier
 		desc = at_artifact_bid_price_ai_greed_desc
+	}
+
+	# Merchants with artisan experience get better prices
+	if = {
+		limit = {
+			scope:actor = { at_artifact_price_artisan_multiplier > 1 }
+		}
+		multiply = {
+			value = scope:actor.at_artifact_price_artisan_multiplier
+			desc = at_artifact_price_seller_artisan_desc
+		}
+	}
+	if = {
+		limit = {
+			scope:buyer = { at_artifact_price_artisan_multiplier > 1 }
+		}
+		multiply = {
+			value = 1
+			divide = scope:buyer.at_artifact_price_artisan_multiplier
+			desc = at_artifact_price_buyer_artisan_desc
+		}
 	}
 
 	if = {
@@ -973,6 +1015,50 @@ at_artifact_price_greed_multiplier = {
 		multiply = -0.001
 		add = 1
 	}
+}
+
+# Calculates the artifact price multiplier from the character's artisan experience, from 1 to 1.1
+at_artifact_price_artisan_multiplier = {
+	value = at_artisan_xp_value
+	multiply = at_artifact_price_artisan_change_per_xp
+	add = 1
+}
+
+# Calculates the character's artisan experience in steps of 10, from 0 to 100
+at_artisan_xp_value = {
+	value = 0
+	if = {
+		limit = { has_trait = lifestyle_merchant }
+		if = { limit = { has_trait_xp = { trait = lifestyle_merchant track = artisan value >= 10 } } add = 10 }
+		if = { limit = { has_trait_xp = { trait = lifestyle_merchant track = artisan value >= 20 } } add = 10 }
+		if = { limit = { has_trait_xp = { trait = lifestyle_merchant track = artisan value >= 30 } } add = 10 }
+		if = { limit = { has_trait_xp = { trait = lifestyle_merchant track = artisan value >= 40 } } add = 10 }
+		if = { limit = { has_trait_xp = { trait = lifestyle_merchant track = artisan value >= 50 } } add = 10 }
+		if = { limit = { has_trait_xp = { trait = lifestyle_merchant track = artisan value >= 60 } } add = 10 }
+		if = { limit = { has_trait_xp = { trait = lifestyle_merchant track = artisan value >= 70 } } add = 10 }
+		if = { limit = { has_trait_xp = { trait = lifestyle_merchant track = artisan value >= 80 } } add = 10 }
+		if = { limit = { has_trait_xp = { trait = lifestyle_merchant track = artisan value >= 90 } } add = 10 }
+		if = { limit = { has_trait_xp = { trait = lifestyle_merchant track = artisan value >= 100 } } add = 10 }
+	}
+}
+
+# Calculates the price actually paid for scope:artifact
+at_artifact_paid_price_value = {
+	value = scope:artifact_price
+	max = scope:buyer_short_term_gold
+}
+
+# Calculates the artisan experience gained for trading scope:artifact
+at_artifact_trade_artisan_xp_value = {
+	value = at_artifact_paid_price_value
+	multiply = at_artifact_trade_artisan_xp_per_gold
+	max = at_artifact_trade_artisan_xp_max
+}
+
+# Calculates the acumen gained for selling scope:artifact
+at_artifact_trade_acumen_value = {
+	value = at_artifact_paid_price_value
+	multiply = at_artifact_trade_acumen_per_gold
 }
 
 # AI accept value of the Buy Artifact interaction, used in effects to evaluate whether
@@ -1203,6 +1289,16 @@ at_buy_artifact_ai_accept_value = {
 			}
 		}
 		add = at_ai_positive_laamp_impact_value
+	}
+
+	# More willing with the actor's artisan experience, less willing with own artisan experience
+	add = {
+		value = scope:actor.at_artisan_xp_value
+		multiply = at_ai_positive_artisan_impact_value
+	}
+	add = {
+		value = scope:seller.at_artisan_xp_value
+		multiply = at_ai_negative_artisan_impact_value
 	}
 
 	# Opinion of actor
@@ -1456,6 +1552,16 @@ at_sell_artifact_ai_accept_value = {
 		add = at_ai_positive_laamp_impact_value
 	}
 
+	# More willing with the actor's artisan experience, less willing with own artisan experience
+	add = {
+		value = scope:actor.at_artisan_xp_value
+		multiply = at_ai_positive_artisan_impact_value
+	}
+	add = {
+		value = scope:buyer.at_artisan_xp_value
+		multiply = at_ai_negative_artisan_impact_value
+	}
+
 	# Opinion of actor
 	add = {
 		value = scope:opinion_of_actor
@@ -1632,6 +1738,16 @@ at_buy_artifact_ai_will_do_value = {
 		add = at_ai_positive_laamp_impact_value
 	}
 
+	# More willing with the seller's artisan experience, less willing with own artisan experience
+	add = {
+		value = scope:seller.at_artisan_xp_value
+		multiply = at_ai_positive_artisan_impact_value
+	}
+	add = {
+		value = at_artisan_xp_value
+		multiply = at_ai_negative_artisan_impact_value
+	}
+
 	# Opinion of seller
 	add = {
 		value = scope:opinion_of_seller
@@ -1766,6 +1882,16 @@ at_sell_artifact_ai_will_do_value = {
 			value = at_ai_positive_laamp_impact_value
 			multiply = at_attempted_artifact_haggle_multiplier
 		}
+	}
+
+	# More willing with the buyer's artisan experience, less willing with own artisan experience
+	add = {
+		value = scope:buyer.at_artisan_xp_value
+		multiply = at_ai_positive_artisan_impact_value
+	}
+	add = {
+		value = at_artisan_xp_value
+		multiply = at_ai_negative_artisan_impact_value
 	}
 
 	# Opinion of buyer
