@@ -1,4 +1,4 @@
-﻿window = {
+window = {
 	name = "at_find_artifacts_window"
 	position = { -50 65 }
 	parentanchor = top|right

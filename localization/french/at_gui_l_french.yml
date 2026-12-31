@@ -197,3 +197,7 @@
  at_owner_valid_buyer_or_seller: "Owner Is Valid Buyer Or Seller"
  at_valid_buyer_or_seller: "Valid Buyer Or Seller"
  at_not_valid_buyer_or_seller: "Not Valid Buyer Or Seller"
+
+ at_diplomatic_range: "Owner Is Inside Diplomatic Range"
+ at_within_diplomatic_range: "$in_range_filter$"
+ at_outside_diplomatic_range: "$not_in_range_filter$ Or Holy Site"
