@@ -104,6 +104,7 @@ Actual trades are settled at the *bid price* (buyer's price) if the initiating p
 
 * The other party's greed: greedy characters ask for more and offer less, and generous characters ask for less and offer more. Prices are multiplied or divided by up to 1.1.
 * Tribal, wanua, nomadic, or herder governments: characters with such governments both offer and demand lower prices to reflect their scarcity of gold and for consistency with other vanilla features. Prices are divided by 1.2 for each party of the trade that has such a government.
+* Artisan experience: merchants with artisan experience get more favorable prices. Prices are divided by up to 1.1 when buying and multiplied by up to 1.1 when selling. Each 10 points of artisan experience add 0.01 to this number, up to 100 points. This is shown as *Buyer Artisan Experience* or *Seller Artisan Experience* in the price breakdown.
 * The player's "profit margin": if the initiating party is the player, prices are multiplied by 1.1 when buying, and divided by 1.1 when selling.
 
 All factors work in the same way in both directions, by multiplying or dividing the price by the same number. As a result, the player can't make a profit by buying an artifact and selling it back to the same character, or to another character in the same conditions. The player can only make a profit by finding good deals, for example by buying from generous or tribal characters and selling to others. This is done to prevent exploits, and to make it a bit more challenging for the player to use the trading system to their advantage.
@@ -122,7 +123,13 @@ The artifact's QWA strongly correlates with rarity. When selling, you may find i
 
 AI landless adventurers are somewhat more willing to trade artifacts. In addition, craftsmen are much more willing to sell, and peddlers are much more willing to buy, for consistency with their roles in the **Visit Holding** decision event chain. Craftsmen never buy artifacts, and peddlers never sell them. Other characters are very unwilling to sell an artifact that they bought in the last 2 years, or to buy back an artifact that they sold in the last 2 years.
 
+AI characters are more willing to trade with merchants who have artisan experience, and less willing if they have artisan experience themselves: by 1 for each 10 points of artisan experience, up to 10.
+
 AI rulers will regularly initiate buy and sell artifact interactions with other AI characters (never the player), and this will sometimes result in actual trades.
+
+### Artisan Experience and Acumen
+
+Merchants gain artisan experience when buying or selling artifacts, the same as with vanilla's **Sell Artifact**: 1 point for each 20 gold of the price, up to 10 points per trade. When selling artifacts, merchants with the artisan company purpose also gain acumen equal to 10% of the price.
 
 ### Valid Buyers and Sellers
 

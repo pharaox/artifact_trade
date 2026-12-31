@@ -6,6 +6,8 @@
 
 * Artifacts can no longer be bought from peddlers or sold to craftsmen, and peddlers are no longer more willing to sell artifacts.
 * AI characters are now unwilling to buy back an artifact that they sold in the last 2 years.
+* AI characters are now more willing to trade artifacts with merchants who have artisan experience, and less willing if they have artisan experience themselves.
+* Merchants now gain artisan experience when buying or selling artifacts, and merchants with the artisan company purpose gain acumen when selling them.
 
 ### Balance
 
@@ -13,6 +15,7 @@
 * Artifact prices for the player are now multiplied by 1.1 when buying and divided by 1.1 when selling.
 * Artifact prices are now divided by 1.2 for each party that has a tribal or nomadic government.
 * Artifact prices are now multiplied or divided by up to 1.1 for the recipient's greed.
+* Merchants with artisan experience now get better artifact prices, multiplied or divided by up to 1.1.
 * Ask prices are now never lower than the artifact destroy value after applying all other price factors, so that artifacts can't be bought and destroyed for a profit.
 * Traveling merchants now have the smallest trading range, like other traveling characters.
 * Artifact destroy prices are now lower for all characters with a tribal or nomadic government, not only for tribal ones.

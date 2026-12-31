@@ -5,6 +5,10 @@ at_buy_artifact_interaction_effect = {
 		name = artifact_price
 		value = $ARTIFACT_PRICE$
 	}
+	save_scope_value_as = {
+		name = buyer_short_term_gold
+		value = scope:buyer.at_short_term_gold_value
+	}
 
 	scope:buyer = {
 		hidden_effect = {
@@ -85,6 +89,16 @@ at_buy_artifact_effect = {
 				}
 			}
 		}
+
+		# Merchants gain artisan experience
+		if = {
+			limit = { is_landless_merchant = yes }
+			add_trait_xp = {
+				trait = lifestyle_merchant
+				track = artisan
+				value = at_artifact_trade_artisan_xp_value
+			}
+		}
 	}
 
 	scope:seller = {
@@ -107,6 +121,20 @@ at_buy_artifact_effect = {
 					}
 					remove_house_artifact_claim = scope:artifact
 				}
+			}
+		}
+
+		# Merchants gain artisan experience, and artisan companies gain acumen
+		if = {
+			limit = { is_landless_merchant = yes }
+			add_trait_xp = {
+				trait = lifestyle_merchant
+				track = artisan
+				value = at_artifact_trade_artisan_xp_value
+			}
+			if = {
+				limit = { has_realm_law = company_purpose_artisan }
+				domicile ?= { add_acumen = at_artifact_trade_acumen_value }
 			}
 		}
 	}

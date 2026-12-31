@@ -19,6 +19,8 @@ at_ai_positive_price_impact_value = 10
 at_ai_negative_price_impact_value = -10
 at_ai_positive_wealth_impact_value = 10
 at_ai_negative_wealth_impact_value = -10
+at_ai_positive_artisan_impact_value = 0.1
+at_ai_negative_artisan_impact_value = -0.1
 
 at_ai_positive_laamp_impact_value = 25
 at_ai_positive_merchant_impact_value = 100
@@ -36,6 +38,16 @@ at_artifact_bid_price_player_multiplier = {
 	value = 1
 	divide = at_artifact_ask_price_player_multiplier
 }
+
+# Artifact price change per point of artisan experience
+at_artifact_price_artisan_change_per_xp = 0.001
+
+# Artisan experience gained per gold of the artifact price, and its maximum per trade, same as vanilla
+at_artifact_trade_artisan_xp_per_gold = 0.05
+at_artifact_trade_artisan_xp_max = 10
+
+# Acumen gained per gold of the artifact price when selling
+at_artifact_trade_acumen_per_gold = 0.1
 
 # Trading range distance values
 at_squared_distance_small = 22500 # 150 map-pixels, same as vanilla

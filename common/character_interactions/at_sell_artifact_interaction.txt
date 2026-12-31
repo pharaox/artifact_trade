@@ -445,6 +445,24 @@ at_sell_artifact_interaction = {
 			add = at_ai_positive_laamp_impact_value
 		}
 
+		# More willing with the actor's artisan experience, less willing with own artisan experience
+		modifier = {
+			scope:actor.at_artisan_xp_value > 0
+			add = {
+				value = scope:actor.at_artisan_xp_value
+				multiply = at_ai_positive_artisan_impact_value
+			}
+			desc = at_actor_artisan_reason
+		}
+		modifier = {
+			at_artisan_xp_value > 0
+			add = {
+				value = at_artisan_xp_value
+				multiply = at_ai_negative_artisan_impact_value
+			}
+			desc = at_recipient_artisan_reason
+		}
+
 		# Opinion of seller
 		opinion_modifier = {
 			trigger = {
@@ -601,6 +619,22 @@ at_sell_artifact_interaction = {
 			add = {
 				value = at_ai_positive_laamp_impact_value
 				multiply = at_attempted_artifact_haggle_multiplier
+			}
+		}
+
+		# More willing with the recipient's artisan experience, less willing with own artisan experience
+		modifier = {
+			scope:recipient.at_artisan_xp_value > 0
+			add = {
+				value = scope:recipient.at_artisan_xp_value
+				multiply = at_ai_positive_artisan_impact_value
+			}
+		}
+		modifier = {
+			at_artisan_xp_value > 0
+			add = {
+				value = at_artisan_xp_value
+				multiply = at_ai_negative_artisan_impact_value
 			}
 		}
 
