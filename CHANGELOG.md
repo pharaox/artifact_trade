@@ -8,6 +8,10 @@
 * AI characters are now unwilling to buy back an artifact that they sold in the last 2 years.
 * AI characters are now more willing to trade artifacts with merchants who have artisan experience, and less willing if they have artisan experience themselves.
 * Merchants now gain artisan experience when buying or selling artifacts, and merchants with the artisan company purpose gain acumen when selling them.
+* The vanilla Sell Artifact interaction for merchants is now replaced by this mod's Sell Artifact, and shown only if artifact trading is disabled.
+* Traded artifacts are now reforged as in vanilla. The interaction tooltip shows what the artifact is reforged into.
+* Trading a creature now passes its menagerie story to a merchant buyer, or ends it otherwise, as in vanilla.
+* Artifacts that are part of contracts, missions, or other features, such as escort contract artifacts, treasure maps, and tributes, can no longer be traded with any character.
 
 ### Balance
 
@@ -22,7 +26,16 @@
 
 ### AI
 
-* AI rulers will now also target their suzerain, tributaries, and rulers neighboring them through tributaries or their domicile.
+* AI rulers will now target more characters.
+* AI merchants may now offer to buy or sell artifacts to the player, see the new "AI Trade Offers to Players" game rule.
+* AI rulers now initiate buy and sell artifact interactions less often.
+* AI willingness to buy now evaluates artifacts that would be reforged as the artifact they would become, so for example rulers with a royal court are now willing to buy creatures.
+* AI willingness to buy or sell now takes into account the brooch slot, the 3 trinket slots since CK3 1.20, and the domicile artifact slots.
+* Non-ruler buyers now equip bought brooches, and bought trinkets only if one of the 3 trinket slots is free.
+
+### Game Rules
+
+* Added the "AI Trade Offers to Players" game rule to allow AI characters to offer artifact trades to the player: None, Merchants Only (default), or All Characters.
 
 ### UI Improvements
 

@@ -35,6 +35,14 @@
  setting_at_valid_trading_partners_all: "#high All Characters#!"
  setting_at_valid_trading_partners_all_desc: "All characters within diplomatic range."
 
+ rule_at_ai_trade_offers: "#color_yellow Search & Trade Artifacts:#! AI Trade Offers to Players"
+ setting_at_ai_trade_offers_none: "#high None#!"
+ setting_at_ai_trade_offers_none_desc: "AI characters never offer to trade artifacts with players."
+ setting_at_ai_trade_offers_merchants: "Merchants Only"
+ setting_at_ai_trade_offers_merchants_desc: "AI merchants can offer to trade artifacts with players."
+ setting_at_ai_trade_offers_all: "#high All Characters#!"
+ setting_at_ai_trade_offers_all_desc: "All AI characters can offer to trade artifacts with players."
+
  rule_at_interaction_range: "#color_yellow Search & Trade Artifacts:#! Buy / Sell Artifacts Range"
  setting_at_interaction_range_small: "#high Small#!"
  setting_at_interaction_range_small_desc: "Valid buyers or sellers located within 150 map-pixels are listed (fastest)."

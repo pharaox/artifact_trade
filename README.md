@@ -18,6 +18,8 @@ For added realism and better performance, not all characters are valid buyers or
 
 In case you don't like artifact trading for some reason, you can disable the trading part via a game rule.
 
+This mod replaces the vanilla **Sell Artifact** interaction of merchant rulers with its own, which works in the same way for all characters. If artifact trading is disabled, the vanilla interaction is available again.
+
 To enable searching for artifacts, this mod adds a **Find Artifact** button in the bottom-center area of the screen. Its exact position can be configured via a game rule.
 
 This mod also substantially improves the vanilla **Destroy Artifact** interaction:
@@ -43,7 +45,7 @@ These improvements are enabled by default but can also be disabled via game rule
 
 The current version is compatible with CK3 1.21. If you are still on CK3 1.20.x, use [version 0.18.1](https://github.com/pharaox/artifact_trade/releases/download/0.18.1/search_and_trade_artifacts-0.18.1.zip) instead.
 
-This mod is compatible with all other mods, including total conversion mods such as AGOT and EK2, except for those few mods that modify the **Inventory** window or the **Destroy Artifact** interaction. If you use such mods, put this mod before them in the load order - you may lose the new **Inventory** window buttons or the **Destroy Artifact** improvements as a result, but everything else should work as expected. The new buttons are also available in the **Artifact Finder** window, so losing them in the **Inventory** window is no big deal.
+This mod is compatible with all other mods, including total conversion mods such as AGOT and EK2, except for those few mods that modify the **Inventory** window or the **Destroy Artifact** or **Sell Artifact** interactions. If you use such mods, put this mod before them in the load order - you may lose the new **Inventory** window buttons or the **Destroy Artifact** improvements as a result, but everything else should work as expected. The new buttons are also available in the **Artifact Finder** window, so losing them in the **Inventory** window is no big deal.
 
 This mod is now fully compatible with [A Game of Thrones](https://steamcommunity.com/sharedfiles/filedetails/?id=2962333032) with a compatibility patch, see [Links](#links).
 
@@ -107,7 +109,7 @@ Actual trades are settled at the *bid price* (buyer's price) if the initiating p
 * The other party's greed: greedy characters ask for more and offer less, and generous characters ask for less and offer more. Prices are multiplied or divided by up to 1.1.
 * Tribal, wanua, nomadic, or herder governments: characters with such governments both offer and demand lower prices to reflect their scarcity of gold and for consistency with other vanilla features. Prices are divided by 1.2 for each party of the trade that has such a government.
 * Artisan experience: merchants with artisan experience get more favorable prices. Prices are divided by up to 1.1 when buying and multiplied by up to 1.1 when selling. Each 10 points of artisan experience add 0.01 to this number, up to 100 points. This is shown as *Buyer Artisan Experience* or *Seller Artisan Experience* in the price breakdown.
-* The player's "profit margin": if the initiating party is the player, prices are multiplied by 1.1 when buying, and divided by 1.1 when selling.
+* The player's "profit margin": prices are multiplied by 1.1 if the player is the buyer, and divided by 1.1 if the player is the seller, no matter who initiates the trade.
 
 All factors work in the same way in both directions, by multiplying or dividing the price by the same number. As a result, the player can't make a profit by buying an artifact and selling it back to the same character, or to another character in the same conditions. The player can only make a profit by finding good deals, for example by buying from generous or tribal characters and selling to others. This is done to prevent exploits, and to make it a bit more challenging for the player to use the trading system to their advantage.
 
@@ -115,9 +117,9 @@ For consistency with vanilla's **Destroy Artifact**, ask prices are never lower 
 
 ### AI Willingness to Buy or Sell
 
-When buying artifacts, the AI willingness or acceptance is influenced by multiple factors. One of the most important is the artifact's QWA compared to that of the worst artifact of the same type owned by the buyer that would still be equipped. For example, for helmets this would be the best helmet, since only one helmet can be equipped, and for trinkets this would be the 4th best, since 4 trinkets can be equipped. Note that all equippable and beneficial artifacts are evaluated, no matter if actually equipped or not. Other factors include the artifact's durability as percentage value, its uniqueness, is it equippable and beneficial to the character, is it unwanted or cursed, the character's claims or special relationship to the artifact (dynast and a dynasty banner, etc.), the artifact's price, and the character's wealth.
+When buying artifacts, the AI willingness or acceptance is influenced by multiple factors. One of the most important is the artifact's QWA compared to that of the worst artifact of the same type owned by the buyer that would still be equipped. For example, for helmets this would be the best helmet, since only one helmet can be equipped, and for trinkets this would be the 3rd best, since 3 trinkets can be equipped. Note that all equippable and beneficial artifacts are evaluated, no matter if actually equipped or not. Other factors include the artifact's durability as percentage value, its uniqueness, is it equippable and beneficial to the character, is it unwanted or cursed, the character's claims or special relationship to the artifact (dynast and a dynasty banner, etc.), the artifact's price, and the character's wealth. Artifacts that would be [reforged](#reforging-and-untradeable-artifacts) are evaluated as the artifact they would become.
 
-When selling artifacts, the AI willingness or acceptance is influenced by similar factors, but working in the opposite direction, with some minor differences. The artifact's QWA is compared to that of the best artifact of the same type owned by the seller that would not be equipped. For example, for helmets this would be the 2nd best helmet owned by the seller, and for trinkets this would be the 5th best trinket.
+When selling artifacts, the AI willingness or acceptance is influenced by similar factors, but working in the opposite direction, with some minor differences. The artifact's QWA is compared to that of the best artifact of the same type owned by the seller that would not be equipped. For example, for helmets this would be the 2nd best helmet owned by the seller, and for trinkets this would be the 4th best trinket.
 
 In addition, the AI will never offer to pay more than their *short-term budget* (the portion of the AI's budget that can be used for short term purchases), and will only sell if the other party offers enough gold to pay the full price.
 
@@ -127,11 +129,22 @@ AI landless adventurers are somewhat more willing to trade artifacts. In additio
 
 AI characters are more willing to trade with merchants who have artisan experience, and less willing if they have artisan experience themselves: by 1 for each 10 points of artisan experience, up to 10.
 
-AI rulers will regularly initiate buy and sell artifact interactions with other AI characters (never the player), and this will sometimes result in actual trades.
+AI rulers will regularly initiate buy and sell artifact interactions with other characters, and this will sometimes result in actual trades. By default, only AI merchants offer to buy or sell artifacts to the player. This can be changed via the **AI Trade Offers to Players** game rule, which has the settings **None**, **Merchants Only** (default), and **All Characters**.
 
 ### Artisan Experience and Acumen
 
 Merchants gain artisan experience when buying or selling artifacts, the same as with vanilla's **Sell Artifact**: 1 point for each 20 gold of the price, up to 10 points per trade. When selling artifacts, merchants with the artisan company purpose also gain acumen equal to 10% of the price.
+
+### Reforging and Untradeable Artifacts
+
+As with vanilla's **Sell Artifact**, traded artifacts are reforged if their new owner can't use them:
+
+* Creatures, curiosities, and library items become court or inventory artifacts if the buyer has no merchant company.
+* Pedestal and small wall artifacts become trinkets, or curiosities for merchants, if the buyer has no royal court.
+
+The interaction tooltip shows what the artifact is reforged into. Trading a creature also passes its menagerie story to a merchant buyer, or ends it otherwise.
+
+Artifacts that are part of contracts, missions, or other features, such as escort contract artifacts, treasure maps, and tributes, can't be traded.
 
 ### Valid Buyers and Sellers
 

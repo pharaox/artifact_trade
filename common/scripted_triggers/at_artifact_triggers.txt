@@ -33,6 +33,23 @@ at_can_buy_artifact_from_trigger = {
 	}
 }
 
+# Checks if the character can offer an artifact trade to PARTY, AI characters can offer trades to players depending on the game rule
+at_can_offer_artifact_trade_to_trigger = {
+	trigger_if = {
+		limit = {
+			is_ai = yes
+			$PARTY$ = { is_ai = no }
+		}
+		OR = {
+			has_game_rule = at_ai_trade_offers_all
+			AND = {
+				has_game_rule = at_ai_trade_offers_merchants
+				is_landless_merchant = yes
+			}
+		}
+	}
+}
+
 # Checks if the character is a merchant that sells artifacts
 at_is_craftsman_trigger = {
 	OR = {
@@ -205,7 +222,142 @@ at_is_unique_artifact_trigger = {
 }
 
 at_can_equip_artifact_trigger = {
-	can_equip_artifact = $ARTIFACT$
+	trigger_if = {
+		limit = {
+			$ARTIFACT$ = { at_artifact_is_reforged_trigger = { RECEIVER = prev } }
+		}
+		# Reforged artifacts can be equipped, except creatures reforged into court artifacts without a royal court
+		trigger_if = {
+			limit = {
+				$ARTIFACT$ = { artifact_type = creature }
+			}
+			has_royal_court = yes
+		}
+	}
+	trigger_else = {
+		can_equip_artifact = $ARTIFACT$
+	}
+}
+
+at_can_benefit_from_artifact_trigger = {
+	trigger_if = {
+		limit = {
+			$ARTIFACT$ = { at_artifact_is_reforged_trigger = { RECEIVER = prev } }
+		}
+		# Reforged artifacts are assumed to be beneficial if they can be equipped
+		at_can_equip_artifact_trigger = { ARTIFACT = $ARTIFACT$ }
+	}
+	trigger_else = {
+		can_benefit_from_artifact = $ARTIFACT$
+	}
+}
+
+# Checks if the artifact would be reforged when transferred to RECEIVER, as in reforge_transferred_artifact_effect
+at_artifact_is_reforged_trigger = {
+	artifact_owner != $RECEIVER$
+	trigger_if = {
+		limit = {
+			OR = {
+				artifact_type = creature
+				artifact_type = curio
+				artifact_type = library_item
+			}
+		}
+		$RECEIVER$ = {
+			NOT = { domicile ?= { is_domicile_type = merchant_company } }
+		}
+	}
+	trigger_else_if = {
+		limit = {
+			OR = {
+				artifact_type = wall_small
+				artifact_type = pedestal
+			}
+		}
+		$RECEIVER$ = { has_royal_court = no }
+	}
+	trigger_else = {
+		always = no
+	}
+}
+
+# Checks if the artifact gets slot type SLOT when reforged for RECEIVER, as in reforge_transferred_artifact_effect
+at_artifact_reforged_slot_type_trigger = {
+	trigger_if = {
+		limit = { artifact_type = creature }
+		trigger_if = {
+			limit = {
+				OR = {
+					var:animal_type ?= flag:parrot
+					var:animal_type ?= flag:cockatoo
+					var:animal_type ?= flag:crane
+					var:animal_type ?= flag:peacock
+				}
+			}
+			flag:$SLOT$ = flag:pedestal
+		}
+		trigger_else_if = {
+			limit = {
+				OR = {
+					var:animal_type ?= flag:monkey
+					var:animal_type ?= flag:caracal
+					var:animal_type ?= flag:lynx
+				}
+			}
+			flag:$SLOT$ = flag:wall_small
+		}
+		trigger_else = {
+			flag:$SLOT$ = flag:wall_big
+		}
+	}
+	trigger_else_if = {
+		limit = { artifact_type = curio }
+		trigger_if = {
+			limit = {
+				$RECEIVER$ = { has_royal_court = yes }
+			}
+			flag:$SLOT$ = flag:pedestal
+		}
+		trigger_else = {
+			flag:$SLOT$ = flag:miscellaneous
+		}
+	}
+	trigger_else_if = {
+		limit = { artifact_type = library_item }
+		trigger_if = {
+			limit = {
+				$RECEIVER$ = { has_royal_court = yes }
+			}
+			flag:$SLOT$ = flag:book
+		}
+		trigger_else = {
+			flag:$SLOT$ = flag:journal
+		}
+	}
+	trigger_else = {
+		trigger_if = {
+			limit = {
+				$RECEIVER$ = { domicile ?= { is_domicile_type = merchant_company } }
+			}
+			flag:$SLOT$ = flag:curio
+		}
+		trigger_else = {
+			flag:$SLOT$ = flag:miscellaneous
+		}
+	}
+}
+
+# Checks if the artifact has slot type SLOT for CHARACTER, taking into account reforging when transferred to CHARACTER
+at_artifact_slot_type_trigger = {
+	trigger_if = {
+		limit = {
+			at_artifact_is_reforged_trigger = { RECEIVER = $CHARACTER$ }
+		}
+		at_artifact_reforged_slot_type_trigger = { SLOT = $SLOT$ RECEIVER = $CHARACTER$ }
+	}
+	trigger_else = {
+		artifact_slot_type = $SLOT$
+	}
 }
 
 at_has_artifact_succession_title_trigger = {
@@ -220,7 +372,7 @@ at_is_religion_relic_trigger = {
 
 at_can_equip_and_benefit_from_artifact_trigger = {
 	at_can_equip_artifact_trigger = { ARTIFACT = $ARTIFACT$ }
-	can_benefit_from_artifact = $ARTIFACT$
+	at_can_benefit_from_artifact_trigger = { ARTIFACT = $ARTIFACT$ }
 }
 
 at_is_artifact_equppable_and_beneficial_trigger = {
@@ -330,11 +482,27 @@ at_artifact_better_than_equipped_trigger = {
 	}
 	trigger_else_if = {
 		limit = {
+			scope:artifact = { artifact_slot_type = brooch }
+		}
+		OR = {
+			NOT = {
+				any_equipped_character_artifact = {
+					artifact_slot_type = brooch
+				}
+			}
+			any_equipped_character_artifact = {
+				artifact_slot_type = brooch
+				at_artifact_quality_wealth_average_value < scope:artifact.at_artifact_quality_wealth_average_value
+			}
+		}
+	}
+	trigger_else_if = {
+		limit = {
 			scope:artifact = { artifact_slot_type = miscellaneous }
 		}
 		any_equipped_character_artifact = {
 			artifact_slot_type = miscellaneous
-			count <= 3
+			count <= 2
 		}
 	}
 	trigger_else_if = {
@@ -376,6 +544,21 @@ at_aniconist_should_destroy_artifact_trigger = {
 	}
 }
 
+# Checks if the artifact is part of a contract, mission, project, or other feature, and can't be traded
+at_is_untradeable_artifact_trigger = {
+	OR = {
+		has_variable = 1025_treasure_map
+		has_variable = ungiftable
+		has_variable = is_tribute_mission_artifact
+		has_variable = mandala_capital_05_unconfirmed_talisman
+		has_variable = bunga_mas_created_by
+		has_variable = charter_patron
+		has_variable = artifact_prevent_transfer
+		has_variable = pyr_goods_type
+		has_variable = pyr_goods_trade_good
+	}
+}
+
 at_artifact_can_be_sold_trigger = {
 	always = yes
 }
@@ -386,6 +569,9 @@ at_artifact_can_be_bought_by_trigger = {
 			$BUYER$.var:at_merchant_type ?= flag:peddler
 		}
 		at_is_unsellable_artifact_trigger = no
+	}
+	trigger_else = {
+		at_is_untradeable_artifact_trigger = no
 	}
 }
 

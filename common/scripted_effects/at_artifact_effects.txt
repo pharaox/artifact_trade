@@ -137,6 +137,25 @@ at_buy_artifact_effect = {
 				domicile ?= { add_acumen = at_artifact_trade_acumen_value }
 			}
 		}
+
+		# End the menagerie story of the artifact, or pass it on to a merchant buyer, as in vanilla
+		hidden_effect = {
+			random_owned_story = {
+				limit = {
+					story_type = story_cycle_menagerie
+					var:artifact_type ?= scope:artifact
+				}
+				if = {
+					limit = {
+						scope:buyer = { is_landless_merchant = yes }
+					}
+					make_story_owner = scope:buyer
+				}
+				else = {
+					end_story = yes
+				}
+			}
+		}
 	}
 
 	scope:artifact = {
@@ -146,8 +165,48 @@ at_buy_artifact_effect = {
 			days = 2
 		}
 
-		# Set buyer as new owner
-		set_owner = scope:buyer
+		# Set buyer as new owner, and reforge the artifact if the buyer can't equip its type, as in vanilla
+		if = {
+			limit = {
+				at_artifact_is_reforged_trigger = { RECEIVER = scope:buyer }
+			}
+			if = {
+				limit = { artifact_type = creature }
+				custom_tooltip = at_artifact_creature_reforged_tt
+			}
+			else_if = {
+				limit = {
+					at_artifact_reforged_slot_type_trigger = { SLOT = pedestal RECEIVER = scope:buyer }
+				}
+				custom_tooltip = at_artifact_reforged_as_pedestal_tt
+			}
+			else_if = {
+				limit = {
+					at_artifact_reforged_slot_type_trigger = { SLOT = miscellaneous RECEIVER = scope:buyer }
+				}
+				custom_tooltip = at_artifact_reforged_as_miscellaneous_tt
+			}
+			else_if = {
+				limit = {
+					at_artifact_reforged_slot_type_trigger = { SLOT = book RECEIVER = scope:buyer }
+				}
+				custom_tooltip = at_artifact_reforged_as_book_tt
+			}
+			else_if = {
+				limit = {
+					at_artifact_reforged_slot_type_trigger = { SLOT = journal RECEIVER = scope:buyer }
+				}
+				custom_tooltip = at_artifact_reforged_as_journal_tt
+			}
+			else = {
+				custom_tooltip = at_artifact_reforged_as_curio_tt
+			}
+			hidden_effect = { set_owner = scope:buyer }
+		}
+		else = {
+			set_owner = scope:buyer
+		}
+		reforge_transferred_artifact_effect = { RECEIVER = scope:buyer }
 
 		hidden_effect = {
 			# Mark the artifact as recently bought from the seller
@@ -220,7 +279,7 @@ at_buy_artifact_warning_tooltips_effect = {
 			scope:buyer = {
 				NOR = {
 					at_can_equip_artifact_trigger = { ARTIFACT = scope:artifact }
-					can_benefit_from_artifact = scope:artifact
+					at_can_benefit_from_artifact_trigger = { ARTIFACT = scope:artifact }
 				}
 			}
 		}
@@ -237,7 +296,7 @@ at_buy_artifact_warning_tooltips_effect = {
 	else_if = {
 		limit = {
 			scope:buyer = {
-				NOT = { can_benefit_from_artifact = scope:artifact }
+				NOT = { at_can_benefit_from_artifact_trigger = { ARTIFACT = scope:artifact } }
 			}
 		}
 		custom_tooltip = at_artifact_cannot_benefit_tt

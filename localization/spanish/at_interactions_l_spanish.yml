@@ -3,11 +3,13 @@
 at_buy_artifact_interaction: "Comprar Artefacto"
 at_buy_artifact_interaction_desc: "Comprar un [artifact|E] por [gold|E]"
 at_buy_artifact_interaction_extra_icon: "$hook_extra_icon$"
+at_buy_artifact_interaction_proposal: "Este artefacto vuestro ha despertado mi interés. ¿Consideraríais desprenderos de él por un precio justo?"
 
 # at_sell_artifact_interaction
 at_sell_artifact_interaction: "Vender Artefacto"
 at_sell_artifact_interaction_desc: "Vender un [artifact|E] por [gold|E]"
 at_sell_artifact_interaction_extra_icon: "$hook_extra_icon$"
+at_sell_artifact_interaction_proposal: "$SELL_ARTIFACT_PROPOSAL$"
 
 # at_sell_artifacts_interaction
 at_sell_artifacts_interaction: "Vender Artefactos"
@@ -53,3 +55,9 @@ at_artifact_cannot_equip_or_benefit_tt: "@warning_icon! #X [buyer.GetTitledFirst
 at_artifact_cannot_equip_tt: "@warning_icon! #X [buyer.GetTitledFirstName] no puede equipar [artifact.GetName]#!"
 at_artifact_cannot_benefit_tt: "@warning_icon! #X [buyer.GetTitledFirstName] no puede beneficiarse de [artifact.GetName]#!"
 at_artifact_unwanted_or_cursed_tt: "@warning_icon! #X Artefacto no deseado o maldito#!"
+at_artifact_creature_reforged_tt: "[buyer.Custom('ES_ElLa')|U] [buyer.GetTitledFirstName|l] se convierte en titular de [artifact.Custom('CreatureReforgeSuffix')] de [artifact.GetName]"
+at_artifact_reforged_as_pedestal_tt: "[buyer.Custom('ES_ElLa')|U] [buyer.GetTitledFirstName|l] se convierte en titular de [artifact.GetName], que se reforja como $artifact_slot_pedestal$"
+at_artifact_reforged_as_miscellaneous_tt: "[buyer.Custom('ES_ElLa')|U] [buyer.GetTitledFirstName|l] se convierte en titular de [artifact.GetName], que se reforja como $artifact_slot_miscellaneous$"
+at_artifact_reforged_as_book_tt: "[buyer.Custom('ES_ElLa')|U] [buyer.GetTitledFirstName|l] se convierte en titular de [artifact.GetName], que se reforja como $artifact_slot_book$"
+at_artifact_reforged_as_journal_tt: "[buyer.Custom('ES_ElLa')|U] [buyer.GetTitledFirstName|l] se convierte en titular de [artifact.GetName], que se reforja como $artifact_slot_journal$"
+at_artifact_reforged_as_curio_tt: "[buyer.Custom('ES_ElLa')|U] [buyer.GetTitledFirstName|l] se convierte en titular de [artifact.GetName], que se reforja como $artifact_slot_curio$"

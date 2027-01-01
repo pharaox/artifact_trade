@@ -86,6 +86,26 @@ at_valid_trading_partners = {
 	}
 }
 
+at_ai_trade_offers = {
+	categories = {
+		at_artifact_trade
+	}
+
+	default = at_ai_trade_offers_merchants
+
+	at_ai_trade_offers_none = {
+		flag = GG_can_change_rule
+	}
+
+	at_ai_trade_offers_merchants = {
+		flag = GG_can_change_rule
+	}
+
+	at_ai_trade_offers_all = {
+		flag = GG_can_change_rule
+	}
+}
+
 at_interaction_range = {
 	categories = {
 		at_artifact_trade

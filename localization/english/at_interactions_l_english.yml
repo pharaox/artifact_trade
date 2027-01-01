@@ -3,11 +3,13 @@
  at_buy_artifact_interaction: "Buy Artifact"
  at_buy_artifact_interaction_desc: "Buy an [artifact|E] for [gold|E]"
  at_buy_artifact_interaction_extra_icon: "$hook_extra_icon$"
+ at_buy_artifact_interaction_proposal: "I have taken an interest in this artifact of yours. Would you consider parting with it for a fair price?"
 
  # at_sell_artifact_interaction
  at_sell_artifact_interaction: "Sell Artifact"
  at_sell_artifact_interaction_desc: "Sell an [artifact|E] for [gold|E]"
  at_sell_artifact_interaction_extra_icon: "$hook_extra_icon$"
+ at_sell_artifact_interaction_proposal: "$SELL_ARTIFACT_PROPOSAL$"
 
  # at_sell_artifacts_interaction
  at_sell_artifacts_interaction: "Sell Artifacts"
@@ -53,3 +55,9 @@
  at_artifact_cannot_equip_tt: "@warning_icon! #X [buyer.GetTitledFirstName] cannot equip [artifact.GetName]#!"
  at_artifact_cannot_benefit_tt: "@warning_icon! #X [buyer.GetTitledFirstName] cannot benefit from [artifact.GetName]#!"
  at_artifact_unwanted_or_cursed_tt: "@warning_icon! #X Unwanted or cursed artifact#!"
+ at_artifact_creature_reforged_tt: "[buyer.GetTitledFirstName] becomes the owner of [artifact.GetName] [artifact.Custom('CreatureReforgeSuffix')]"
+ at_artifact_reforged_as_pedestal_tt: "[buyer.GetTitledFirstName] becomes the owner of [artifact.GetName], reforged as a $artifact_slot_pedestal$"
+ at_artifact_reforged_as_miscellaneous_tt: "[buyer.GetTitledFirstName] becomes the owner of [artifact.GetName], reforged as a $artifact_slot_miscellaneous$"
+ at_artifact_reforged_as_book_tt: "[buyer.GetTitledFirstName] becomes the owner of [artifact.GetName], reforged as a $artifact_slot_book$"
+ at_artifact_reforged_as_journal_tt: "[buyer.GetTitledFirstName] becomes the owner of [artifact.GetName], reforged as a $artifact_slot_journal$"
+ at_artifact_reforged_as_curio_tt: "[buyer.GetTitledFirstName] becomes the owner of [artifact.GetName], reforged as a $artifact_slot_curio$"

@@ -1,6 +1,6 @@
 ﻿# Difference between the QWA of the scoped artifact
 # and the QWA of the n-th artifact of the same type owned and equippable by scope:buyer,
-# where n is the number of slots for the artifact's slot type.
+# where n is the number of slots for the artifact's slot type, after reforging for scope:buyer.
 at_nth_buyer_equippable_artifact_quality_wealth_average_difference_value = {
 	value = at_artifact_quality_wealth_average_value
 	save_temporary_scope_as = artifact
@@ -21,7 +21,7 @@ at_nth_equippable_artifact_quality_wealth_average_value = {
 	value = 0
 	if = {
 		limit = {
-			scope:artifact = { artifact_slot_type = primary_armament }
+			scope:artifact = { at_artifact_slot_type_trigger = { SLOT = primary_armament CHARACTER = scope:artifact_owner } }
 			any_character_artifact = {
 				artifact_slot_type = primary_armament
 				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
@@ -40,7 +40,7 @@ at_nth_equippable_artifact_quality_wealth_average_value = {
 	}
 	else_if = {
 		limit = {
-			scope:artifact = { artifact_slot_type = armor }
+			scope:artifact = { at_artifact_slot_type_trigger = { SLOT = armor CHARACTER = scope:artifact_owner } }
 			any_character_artifact = {
 				artifact_slot_type = armor
 				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
@@ -59,7 +59,7 @@ at_nth_equippable_artifact_quality_wealth_average_value = {
 	}
 	else_if = {
 		limit = {
-			scope:artifact = { artifact_slot_type = regalia }
+			scope:artifact = { at_artifact_slot_type_trigger = { SLOT = regalia CHARACTER = scope:artifact_owner } }
 			any_character_artifact = {
 				artifact_slot_type = regalia
 				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
@@ -78,7 +78,7 @@ at_nth_equippable_artifact_quality_wealth_average_value = {
 	}
 	else_if = {
 		limit = {
-			scope:artifact = { artifact_slot_type = helmet }
+			scope:artifact = { at_artifact_slot_type_trigger = { SLOT = helmet CHARACTER = scope:artifact_owner } }
 			any_character_artifact = {
 				artifact_slot_type = helmet
 				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
@@ -97,16 +97,149 @@ at_nth_equippable_artifact_quality_wealth_average_value = {
 	}
 	else_if = {
 		limit = {
-			scope:artifact = { artifact_slot_type = miscellaneous }
+			scope:artifact = { at_artifact_slot_type_trigger = { SLOT = miscellaneous CHARACTER = scope:artifact_owner } }
 			any_character_artifact = {
 				artifact_slot_type = miscellaneous
+				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
+				count >= 3
+			}
+		}
+		ordered_character_artifact = {
+			limit = {
+				artifact_slot_type = miscellaneous
+				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
+			}
+			order_by = at_artifact_quality_wealth_average_value
+			position = 2
+			add = at_artifact_quality_wealth_average_value
+		}
+	}
+	else_if = {
+		limit = {
+			scope:artifact = { at_artifact_slot_type_trigger = { SLOT = journal CHARACTER = scope:artifact_owner } }
+			any_character_artifact = {
+				artifact_slot_type = journal
+				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
+				count >= 1
+			}
+		}
+		ordered_character_artifact = {
+			limit = {
+				artifact_slot_type = journal
+				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
+			}
+			order_by = at_artifact_quality_wealth_average_value
+			position = 0
+			add = at_artifact_quality_wealth_average_value
+		}
+	}
+	else_if = {
+		limit = {
+			scope:artifact = { at_artifact_slot_type_trigger = { SLOT = throne CHARACTER = scope:artifact_owner } }
+			any_character_artifact = {
+				artifact_slot_type = throne
+				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
+				count >= 1
+			}
+		}
+		ordered_character_artifact = {
+			limit = {
+				artifact_slot_type = throne
+				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
+			}
+			order_by = at_artifact_quality_wealth_average_value
+			position = 0
+			add = at_artifact_quality_wealth_average_value
+		}
+	}
+	else_if = {
+		limit = {
+			scope:artifact = { at_artifact_slot_type_trigger = { SLOT = wall_big CHARACTER = scope:artifact_owner } }
+			any_character_artifact = {
+				artifact_slot_type = wall_big
+				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
+				count >= 3
+			}
+		}
+		ordered_character_artifact = {
+			limit = {
+				artifact_slot_type = wall_big
+				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
+			}
+			order_by = at_artifact_quality_wealth_average_value
+			position = 2
+			add = at_artifact_quality_wealth_average_value
+		}
+	}
+	else_if = {
+		limit = {
+			scope:artifact = { at_artifact_slot_type_trigger = { SLOT = wall_small CHARACTER = scope:artifact_owner } }
+			any_character_artifact = {
+				artifact_slot_type = wall_small
+				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
+				count >= 3
+			}
+		}
+		ordered_character_artifact = {
+			limit = {
+				artifact_slot_type = wall_small
+				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
+			}
+			order_by = at_artifact_quality_wealth_average_value
+			position = 2
+			add = at_artifact_quality_wealth_average_value
+		}
+	}
+	else_if = {
+		limit = {
+			scope:artifact = { at_artifact_slot_type_trigger = { SLOT = sculpture CHARACTER = scope:artifact_owner } }
+			any_character_artifact = {
+				artifact_slot_type = sculpture
+				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
+				count >= 2
+			}
+		}
+		ordered_character_artifact = {
+			limit = {
+				artifact_slot_type = sculpture
+				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
+			}
+			order_by = at_artifact_quality_wealth_average_value
+			position = 1
+			add = at_artifact_quality_wealth_average_value
+		}
+	}
+	else_if = {
+		limit = {
+			scope:artifact = { at_artifact_slot_type_trigger = { SLOT = book CHARACTER = scope:artifact_owner } }
+			any_character_artifact = {
+				artifact_slot_type = book
+				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
+				count >= 2
+			}
+		}
+		ordered_character_artifact = {
+			limit = {
+				artifact_slot_type = book
+				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
+			}
+			order_by = at_artifact_quality_wealth_average_value
+			position = 1
+			add = at_artifact_quality_wealth_average_value
+		}
+	}
+	else_if = {
+		limit = {
+			scope:artifact = { at_artifact_slot_type_trigger = { SLOT = pedestal CHARACTER = scope:artifact_owner } }
+			any_character_artifact = {
+				artifact_slot_type = pedestal
 				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
 				count >= 4
 			}
 		}
 		ordered_character_artifact = {
 			limit = {
-				artifact_slot_type = miscellaneous
+				artifact_slot_type = pedestal
 				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
 			}
 			order_by = at_artifact_quality_wealth_average_value
@@ -116,16 +249,16 @@ at_nth_equippable_artifact_quality_wealth_average_value = {
 	}
 	else_if = {
 		limit = {
-			scope:artifact = { artifact_slot_type = journal }
+			scope:artifact = { at_artifact_slot_type_trigger = { SLOT = brooch CHARACTER = scope:artifact_owner } }
 			any_character_artifact = {
-				artifact_slot_type = journal
+				artifact_slot_type = brooch
 				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
 				count >= 1
 			}
 		}
 		ordered_character_artifact = {
 			limit = {
-				artifact_slot_type = journal
+				artifact_slot_type = brooch
 				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
 			}
 			order_by = at_artifact_quality_wealth_average_value
@@ -135,111 +268,54 @@ at_nth_equippable_artifact_quality_wealth_average_value = {
 	}
 	else_if = {
 		limit = {
-			scope:artifact = { artifact_slot_type = throne }
+			scope:artifact = { at_artifact_slot_type_trigger = { SLOT = creature CHARACTER = scope:artifact_owner } }
 			any_character_artifact = {
-				artifact_slot_type = throne
-				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
-				count >= 1
-			}
-		}
-		ordered_character_artifact = {
-			limit = {
-				artifact_slot_type = throne
-				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
-			}
-			order_by = at_artifact_quality_wealth_average_value
-			position = 0
-			add = at_artifact_quality_wealth_average_value
-		}
-	}
-	else_if = {
-		limit = {
-			scope:artifact = { artifact_slot_type = wall_big }
-			any_character_artifact = {
-				artifact_slot_type = wall_big
-				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
-				count >= 3
-			}
-		}
-		ordered_character_artifact = {
-			limit = {
-				artifact_slot_type = wall_big
-				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
-			}
-			order_by = at_artifact_quality_wealth_average_value
-			position = 2
-			add = at_artifact_quality_wealth_average_value
-		}
-	}
-	else_if = {
-		limit = {
-			scope:artifact = { artifact_slot_type = wall_small }
-			any_character_artifact = {
-				artifact_slot_type = wall_small
-				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
-				count >= 3
-			}
-		}
-		ordered_character_artifact = {
-			limit = {
-				artifact_slot_type = wall_small
-				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
-			}
-			order_by = at_artifact_quality_wealth_average_value
-			position = 2
-			add = at_artifact_quality_wealth_average_value
-		}
-	}
-	else_if = {
-		limit = {
-			scope:artifact = { artifact_slot_type = sculpture }
-			any_character_artifact = {
-				artifact_slot_type = sculpture
-				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
-				count >= 2
-			}
-		}
-		ordered_character_artifact = {
-			limit = {
-				artifact_slot_type = sculpture
-				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
-			}
-			order_by = at_artifact_quality_wealth_average_value
-			position = 1
-			add = at_artifact_quality_wealth_average_value
-		}
-	}
-	else_if = {
-		limit = {
-			scope:artifact = { artifact_slot_type = book }
-			any_character_artifact = {
-				artifact_slot_type = book
-				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
-				count >= 2
-			}
-		}
-		ordered_character_artifact = {
-			limit = {
-				artifact_slot_type = book
-				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
-			}
-			order_by = at_artifact_quality_wealth_average_value
-			position = 1
-			add = at_artifact_quality_wealth_average_value
-		}
-	}
-	else_if = {
-		limit = {
-			scope:artifact = { artifact_slot_type = pedestal }
-			any_character_artifact = {
-				artifact_slot_type = pedestal
+				artifact_slot_type = creature
 				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
 				count >= 4
 			}
 		}
 		ordered_character_artifact = {
 			limit = {
-				artifact_slot_type = pedestal
+				artifact_slot_type = creature
+				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
+			}
+			order_by = at_artifact_quality_wealth_average_value
+			position = 3
+			add = at_artifact_quality_wealth_average_value
+		}
+	}
+	else_if = {
+		limit = {
+			scope:artifact = { at_artifact_slot_type_trigger = { SLOT = curio CHARACTER = scope:artifact_owner } }
+			any_character_artifact = {
+				artifact_slot_type = curio
+				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
+				count >= 4
+			}
+		}
+		ordered_character_artifact = {
+			limit = {
+				artifact_slot_type = curio
+				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
+			}
+			order_by = at_artifact_quality_wealth_average_value
+			position = 3
+			add = at_artifact_quality_wealth_average_value
+		}
+	}
+	else_if = {
+		limit = {
+			scope:artifact = { at_artifact_slot_type_trigger = { SLOT = library CHARACTER = scope:artifact_owner } }
+			any_character_artifact = {
+				artifact_slot_type = library
+				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
+				count >= 4
+			}
+		}
+		ordered_character_artifact = {
+			limit = {
+				artifact_slot_type = library
 				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
 			}
 			order_by = at_artifact_quality_wealth_average_value
@@ -334,7 +410,7 @@ at_np1th_equippable_artifact_quality_wealth_average_value = {
 			any_character_artifact = {
 				artifact_slot_type = miscellaneous
 				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
-				count >= 5
+				count >= 4
 			}
 		}
 		ordered_character_artifact = {
@@ -343,7 +419,7 @@ at_np1th_equippable_artifact_quality_wealth_average_value = {
 				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
 			}
 			order_by = at_artifact_quality_wealth_average_value
-			position = 4
+			position = 3
 			add = at_artifact_quality_wealth_average_value
 		}
 	}
@@ -473,6 +549,82 @@ at_np1th_equippable_artifact_quality_wealth_average_value = {
 		ordered_character_artifact = {
 			limit = {
 				artifact_slot_type = pedestal
+				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
+			}
+			order_by = at_artifact_quality_wealth_average_value
+			position = 4
+			add = at_artifact_quality_wealth_average_value
+		}
+	}
+	else_if = {
+		limit = {
+			scope:artifact = { artifact_slot_type = brooch }
+			any_character_artifact = {
+				artifact_slot_type = brooch
+				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
+				count >= 2
+			}
+		}
+		ordered_character_artifact = {
+			limit = {
+				artifact_slot_type = brooch
+				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
+			}
+			order_by = at_artifact_quality_wealth_average_value
+			position = 1
+			add = at_artifact_quality_wealth_average_value
+		}
+	}
+	else_if = {
+		limit = {
+			scope:artifact = { artifact_slot_type = creature }
+			any_character_artifact = {
+				artifact_slot_type = creature
+				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
+				count >= 5
+			}
+		}
+		ordered_character_artifact = {
+			limit = {
+				artifact_slot_type = creature
+				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
+			}
+			order_by = at_artifact_quality_wealth_average_value
+			position = 4
+			add = at_artifact_quality_wealth_average_value
+		}
+	}
+	else_if = {
+		limit = {
+			scope:artifact = { artifact_slot_type = curio }
+			any_character_artifact = {
+				artifact_slot_type = curio
+				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
+				count >= 5
+			}
+		}
+		ordered_character_artifact = {
+			limit = {
+				artifact_slot_type = curio
+				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
+			}
+			order_by = at_artifact_quality_wealth_average_value
+			position = 4
+			add = at_artifact_quality_wealth_average_value
+		}
+	}
+	else_if = {
+		limit = {
+			scope:artifact = { artifact_slot_type = library }
+			any_character_artifact = {
+				artifact_slot_type = library
+				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
+				count >= 5
+			}
+		}
+		ordered_character_artifact = {
+			limit = {
+				artifact_slot_type = library
 				at_is_artifact_equppable_and_beneficial_trigger = { CHARACTER = scope:artifact_owner }
 			}
 			order_by = at_artifact_quality_wealth_average_value
@@ -632,7 +784,8 @@ at_artifact_base_price_value = {
 }
 
 # Artifact ask price. Calculated by multiplying the base price by several multipliers:
-# - at_artifact_ask_price_player_multiplier if scope:actor is human
+# - at_artifact_ask_price_player_multiplier if scope:actor (buyer) is human,
+#   or at_artifact_bid_price_player_multiplier if scope:seller is human
 # - a scope:seller personality multiplier based on ai_greed
 at_artifact_ask_price_value = {
 	# QWA
@@ -667,7 +820,7 @@ at_artifact_ask_price_value = {
 		desc = at_artifact_price_min_desc
 	}
 
-	# Make it higher for the player
+	# Make it higher for a player buyer, and lower for a player seller
 	if = {
 		limit = {
 			scope:actor = { is_ai = no }
@@ -675,6 +828,15 @@ at_artifact_ask_price_value = {
 		multiply = {
 			value = at_artifact_ask_price_player_multiplier
 			desc = at_artifact_ask_price_player_desc
+		}
+	}
+	else_if = {
+		limit = {
+			scope:seller ?= { is_ai = no }
+		}
+		multiply = {
+			value = at_artifact_bid_price_player_multiplier
+			desc = at_artifact_bid_price_player_desc
 		}
 	}
 
@@ -741,7 +903,8 @@ at_artifact_ask_price_value = {
 }
 
 # Artifact bid price. Calculated by multiplying the base price by several multipliers:
-# - at_artifact_bid_price_player_multiplier if scope:actor is human
+# - at_artifact_bid_price_player_multiplier if scope:actor (seller) is human,
+#   or at_artifact_ask_price_player_multiplier if scope:buyer is human
 # - a scope:buyer personality multiplier based on ai_greed
 at_artifact_bid_price_value = {
 	# QWA
@@ -776,7 +939,7 @@ at_artifact_bid_price_value = {
 		desc = at_artifact_price_min_desc
 	}
 
-	# Make it lower for the player
+	# Make it lower for a player seller, and higher for a player buyer
 	if = {
 		limit = {
 			scope:actor = { is_ai = no }
@@ -784,6 +947,15 @@ at_artifact_bid_price_value = {
 		multiply = {
 			value = at_artifact_bid_price_player_multiplier
 			desc = at_artifact_bid_price_player_desc
+		}
+	}
+	else_if = {
+		limit = {
+			scope:buyer ?= { is_ai = no }
+		}
+		multiply = {
+			value = at_artifact_ask_price_player_multiplier
+			desc = at_artifact_ask_price_player_desc
 		}
 	}
 
@@ -1143,7 +1315,7 @@ at_buy_artifact_ai_accept_value = {
 	if = {
 		limit = {
 			scope:seller = {
-				NOT = { can_benefit_from_artifact = scope:artifact }
+				NOT = { at_can_benefit_from_artifact_trigger = { ARTIFACT = scope:artifact } }
 			}
 		}
 		add = 50
@@ -1421,7 +1593,7 @@ at_sell_artifact_ai_accept_value = {
 	}
 	if = {
 		limit = {
-			NOT = { can_benefit_from_artifact = scope:artifact }
+			NOT = { at_can_benefit_from_artifact_trigger = { ARTIFACT = scope:artifact } }
 		}
 		add = -50
 	}
@@ -1834,7 +2006,7 @@ at_sell_artifact_ai_will_do_value = {
 	}
 	if = {
 		limit = {
-			NOT = { can_benefit_from_artifact = scope:artifact }
+			NOT = { at_can_benefit_from_artifact_trigger = { ARTIFACT = scope:artifact } }
 		}
 		add = 50
 	}

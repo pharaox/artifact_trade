@@ -24,6 +24,7 @@ at_sell_artifact_interaction = {
 	show_all_targets = no
 
 	greeting = positive
+	notification_text = at_sell_artifact_interaction_proposal
 	send_name = at_sell_artifact_interaction
 
 	ai_min_reply_days = 0
@@ -71,9 +72,8 @@ at_sell_artifact_interaction = {
 		scope:recipient = {
 			at_can_own_artifacts_trigger = yes
 		}
-		NAND = { # Prevent ai from spamming you with sell artifact requests
-			scope:actor = { is_ai = yes }
-			scope:recipient = { is_ai = no }
+		scope:actor = {
+			at_can_offer_artifact_trade_to_trigger = { PARTY = scope:recipient }
 		}
 	}
 
@@ -328,7 +328,7 @@ at_sell_artifact_interaction = {
 			desc = ARTIFACT_NOT_EQUIPPABLE_REASON
 		}
 		modifier = {
-			NOT = { can_benefit_from_artifact = scope:target }
+			NOT = { at_can_benefit_from_artifact_trigger = { ARTIFACT = scope:target } }
 			add = -50
 			desc = ARTIFACT_NOT_BENEFIT_REASON
 		}
@@ -491,6 +491,7 @@ at_sell_artifact_interaction = {
 		ai_recipients = self # Redirect to a nearby merchant
 		ai_recipients = liege
 		ai_recipients = suzerain
+		ai_recipients = domicile_location_top_ruler
 	}
 	ai_targets = {
 		ai_recipients = vassals
@@ -503,6 +504,7 @@ at_sell_artifact_interaction = {
 		ai_recipients = neighboring_rulers_including_tributary_borders
 		ai_recipients = nearby_domicile_owners
 		ai_recipients = domicile_location_neighboring_top_rulers
+		ai_recipients = domicile_location_top_realm_vassals
 		max = 10
 	}
 	ai_targets = {
@@ -518,11 +520,11 @@ at_sell_artifact_interaction = {
 
 	ai_frequency_by_tier = {
 		barony = 0
-		county = 48
-		duchy = 36
-		kingdom = 24
-		empire = 24
-		hegemony = 24
+		county = 60
+		duchy = 48
+		kingdom = 36
+		empire = 36
+		hegemony = 36
 	}
 
 	ai_will_do = {
@@ -577,7 +579,7 @@ at_sell_artifact_interaction = {
 			add = 50
 		}
 		modifier = {
-			NOT = { can_benefit_from_artifact = scope:target }
+			NOT = { at_can_benefit_from_artifact_trigger = { ARTIFACT = scope:target } }
 			add = 50
 		}
 

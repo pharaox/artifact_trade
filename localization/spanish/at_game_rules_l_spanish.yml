@@ -35,6 +35,14 @@
  setting_at_valid_trading_partners_all: "#high Todos los Personajes#!"
  setting_at_valid_trading_partners_all_desc: "Todos los personajes dentro del rango diplomático."
 
+ rule_at_ai_trade_offers: "#color_yellow Buscar y Comerciar Artefactos:#! Ofertas Comerciales de la IA a los Jugadores"
+ setting_at_ai_trade_offers_none: "#high Ninguna#!"
+ setting_at_ai_trade_offers_none_desc: "Los personajes de la IA nunca ofrecen comerciar artefactos con los jugadores."
+ setting_at_ai_trade_offers_merchants: "Solo Comerciantes"
+ setting_at_ai_trade_offers_merchants_desc: "Los comerciantes de la IA pueden ofrecer comerciar artefactos con los jugadores."
+ setting_at_ai_trade_offers_all: "#high Todos los Personajes#!"
+ setting_at_ai_trade_offers_all_desc: "Todos los personajes de la IA pueden ofrecer comerciar artefactos con los jugadores."
+
  rule_at_interaction_range: "#color_yellow Buscar y Comerciar Artefactos:#! Rango Comprar/Vender Artefactos"
  setting_at_interaction_range_small: "#high Pequeño#!"
  setting_at_interaction_range_small_desc: "Se listan compradores o vendedores válidos ubicados dentro de 150 píxeles del mapa (más rápido)."
