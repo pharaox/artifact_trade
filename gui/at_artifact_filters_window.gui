@@ -49,6 +49,43 @@
 					vbox = {
 						layoutpolicy_horizontal = expanding
 
+						hbox = {
+							layoutpolicy_horizontal = expanding
+							margin_bottom = 10
+							spacing = 10
+
+							text_single = {
+								text = "name"
+								default_format = "#medium"
+								align = nobaseline
+							}
+
+							editbox_search_field = {
+								layoutpolicy_horizontal = expanding
+
+								blockoverride "editbox_properties" {
+									name = "at_artifact_name_search"
+									text = "[GetVariableSystem.Get('at_artifact_name_search_typed')]"
+									using = AT_ArtifactSearchEdit
+								}
+							}
+
+							button_icon = {
+								visible = "[Not(And(StringIsEmpty(GetVariableSystem.Get('at_artifact_name_search_typed')), StringIsEmpty(GetVariableSystem.Get('at_artifact_name_search'))))]"
+								texture = "gfx/interface/icons/flat_icons/window_close.dds"
+								using = AT_ArtifactSearchClear
+								onclick = "[GetScriptedGui('at_artifacts_window_clear_name_search_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+								tooltip = "CHARACTER_LIST_CLEAR"
+							}
+
+							button_standard = {
+								size = { 100 32 }
+								text = "SEARCH_ENCYCLOPEDIA"
+								enabled = "[Not(EqualTo_string(GetVariableSystem.Get('at_artifact_name_search_typed'), GetVariableSystem.Get('at_artifact_name_search')))]"
+								using = AT_ArtifactSearchStart
+							}
+						}
+
 						block "filters" {}
 					}
 				}
@@ -63,6 +100,7 @@
 					name = "reset_filters"
 					text = "CHARACTER_RESET_FILTERS"
 					focuspolicy = click
+					using = AT_ArtifactSearchClear
 					onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('flavor', MakeScopeFlag(GetVariableSystem.Get('at_artifacts_window_flavor'))).End)]"
 				}
 			}

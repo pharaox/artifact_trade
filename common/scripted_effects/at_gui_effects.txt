@@ -6,11 +6,22 @@
 		set_variable = at_artifacts_window_is_getting_artifacts
 
 		at_artifacts_window_get_all_artifacts_effect = yes
-		at_artifacts_window_get_filtered_artifacts_effect = yes
-		at_artifacts_window_get_sorted_artifacts_effect = yes
+		at_artifacts_window_get_filtered_and_sorted_artifacts_effect = yes
 
 		remove_variable = at_artifacts_window_is_getting_artifacts
 	}
+}
+
+at_artifacts_window_get_filtered_and_sorted_artifacts_effect = {
+	# During a name search, filter only the artifacts reported by the GUI, see at_artifact_search.gui
+	if = {
+		limit = { has_variable = at_artifacts_window_is_name_search }
+		at_artifacts_window_get_filtered_artifacts_effect = { LIST = at_artifacts_window_name_matches }
+	}
+	else = {
+		at_artifacts_window_get_filtered_artifacts_effect = { LIST = at_artifacts_window_all_artifacts }
+	}
+	at_artifacts_window_get_sorted_artifacts_effect = yes
 }
 
 at_artifacts_window_get_all_artifacts_effect = {
@@ -92,7 +103,7 @@ at_artifacts_window_get_all_artifacts_effect = {
 at_artifacts_window_get_filtered_artifacts_effect = {
 	clear_variable_list = at_artifacts_window_filtered_artifacts
 	every_in_list = {
-		variable = at_artifacts_window_all_artifacts
+		variable = $LIST$
 		limit = {
 			# Filter by rarity
 			trigger_if = {
@@ -867,9 +878,18 @@ at_artifacts_window_get_sorted_artifacts_effect = {
 }
 
 at_artifacts_window_clear_artifacts_effect = {
+	at_artifacts_window_clear_name_search_effect = yes
 	clear_variable_list = at_artifacts_window_all_artifacts
 	clear_variable_list = at_artifacts_window_filtered_artifacts
 	clear_variable_list = at_artifacts_window_artifacts
+}
+
+at_artifacts_window_clear_name_search_effect = {
+	clear_variable_list = at_artifacts_window_name_matches
+	if = {
+		limit = { has_variable = at_artifacts_window_is_name_search }
+		remove_variable = at_artifacts_window_is_name_search
+	}
 }
 
 at_artifacts_window_add_special_filter_options_effect = {

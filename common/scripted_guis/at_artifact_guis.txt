@@ -398,6 +398,7 @@
 			}
 		}
 
+		at_artifacts_window_clear_name_search_effect = yes
 		at_artifacts_window_get_artifacts_effect = yes
 
 		if = {
@@ -771,6 +772,52 @@ at_artifacts_window_select_diplomatic_range_filter_option_gui = {
 	}
 }
 
+at_artifacts_window_start_name_search_gui = {
+	scope = character
+
+	effect = {
+		clear_variable_list = at_artifacts_window_name_matches
+	}
+}
+
+at_artifacts_window_add_name_match_gui = {
+	scope = character
+	saved_scopes = { artifact }
+
+	effect = {
+		add_to_variable_list = {
+			name = at_artifacts_window_name_matches
+			target = scope:artifact
+		}
+	}
+}
+
+at_artifacts_window_skip_name_match_gui = {
+	scope = character
+	saved_scopes = { artifact }
+}
+
+at_artifacts_window_apply_name_search_gui = {
+	scope = character
+
+	effect = {
+		set_variable = at_artifacts_window_is_name_search
+		at_artifacts_window_get_filtered_and_sorted_artifacts_effect = yes
+	}
+}
+
+at_artifacts_window_clear_name_search_gui = {
+	scope = character
+
+	effect = {
+		if = {
+			limit = { has_variable = at_artifacts_window_is_name_search }
+			at_artifacts_window_clear_name_search_effect = yes
+			at_artifacts_window_get_filtered_and_sorted_artifacts_effect = yes
+		}
+	}
+}
+
 at_artifacts_window_reset_filter_options_gui = {
 	scope = character
 	saved_scopes = { flavor }
@@ -833,6 +880,7 @@ at_artifacts_window_reset_filter_options_gui = {
 			value = flag:_all
 		}
 
+		at_artifacts_window_clear_name_search_effect = yes
 		at_artifacts_window_get_artifacts_effect = yes
 	}
 }

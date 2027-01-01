@@ -58,6 +58,7 @@ types at_find_artifacts_button_types {
 		#shortcut = "army_split_half"
 
 		onclick = "[GetScriptedGui('at_artifacts_window_init_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('flavor', MakeScopeFlag('find')).End)]"
+		using = AT_ArtifactSearchClear
 		onclick = "[GetVariableSystem.Set('at_artifacts_window_visible', 'no')]"
 		onclick = "[GetVariableSystem.Set('at_find_artifacts_window_visible', 'yes')]"
 		onclick = "[GetVariableSystem.Set('at_artifacts_window_flavor', 'find')]"

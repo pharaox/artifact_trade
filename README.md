@@ -2,6 +2,8 @@
 
 [Subscribe on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=2962238514)
 
+**New feature: Search by name!** You can now search for artifacts by name when finding, buying, or selling them. CK3 doesn't support this, so it relies on a hack and may sometimes return wrong results, see [Searching for Artifacts](#searching-for-artifacts).
+
 ## Overview
 
 With this mod, you can search for artifacts, buy them from other characters, and sell them to other characters. The game doesn't have an artifact trading system, so this mod adds one. Since such a system would not be usable without advanced artifact filtering and sorting, it adds an "artifact finder" as well.
@@ -67,7 +69,15 @@ This window is very similar to **Character Finder**. Without any filters, it con
 
 The **Owner Is Inside Diplomatic Range** filter lets you show all artifacts, or only those whose owners are inside or outside your diplomatic range. Artifacts enshrined in holy sites have no owner and are shown as outside. The filter defaults to All and can be combined with the other filters. It uses the game's diplomatic range, independently of the trading range and other conditions for valid buyers or sellers.
 
-**Note:** Due to modding limitations, the **Artifact Finder** does not offer sorting or searching for artifacts by name.
+You can also search for artifacts by name. Enter any part of the name, e.g. "crown" or "sword of", and click **Search** or press Enter. The search works together with the other filters, and in all languages, with a few limitations:
+
+* Accents matter, so "epee" doesn't find "Épée". The same applies to the curly apostrophes in French names.
+* Upper and lower case don't matter, except for some letters with accents, e.g. the Polish "Ł".
+* Only the beginning of the search text is checked: 32 English, 16 Russian, or about 10 Chinese, Japanese, or Korean characters.
+* Some names contain a link, e.g. to a character. You can search for text before, inside, or after the link, but not for text that is partly inside it.
+* Letters with accents and non-Latin characters may occasionally match similar ones by mistake, mostly in very short searches.
+
+**Note:** Due to modding limitations, the **Artifact Finder** does not offer sorting artifacts by name, and the search doesn't update while you are typing.
 
 ## Buying and Selling Artifacts
 

@@ -37,6 +37,7 @@ window = {
 
 			blockoverride "button_close" {
 				onclick = "[GetVariableSystem.Set('at_artifacts_window_visible', 'no')]"
+				using = AT_ArtifactSearchClear
 				onclick = "[GetScriptedGui('at_artifacts_window_close_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			}
 		}
@@ -87,6 +88,8 @@ window = {
 			minimumsize = { 0 10 }
 		}
 	}
+
+	at_artifact_matcher = {}
 
 	at_window_artifact_filters = {
 		blockoverride "filters" {
@@ -427,7 +430,7 @@ types at_types_artifacts_window {
 
 			warning_icon = {
 				size = { 25 25 }
-				visible = "[GetScriptedGui('at_artifacts_window_has_non_default_filter_options_gui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				visible = "[Or(Not(StringIsEmpty(GetVariableSystem.Get('at_artifact_name_search'))), GetScriptedGui('at_artifacts_window_has_non_default_filter_options_gui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
 				tooltip = "CHARACTER_FINDER_FILTER_SET"
 				position = { -3 -5 }
 			}
@@ -452,6 +455,7 @@ types at_types_artifacts_window {
 			datacontext = "[Scope.Artifact]"
 			size = { 100% 100% }
 
+			using = AT_ArtifactSearchClear
 			onclick = "[GetVariableSystem.Set('at_artifacts_window_visible', 'no')]"
 			onclick = "[GetScriptedGui('at_artifacts_window_send_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('flavor', MakeScopeFlag(GetVariableSystem.Get('at_artifacts_window_flavor'))).AddScope('artifact', Artifact.MakeScope).End)]"
 

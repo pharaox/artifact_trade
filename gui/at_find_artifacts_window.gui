@@ -34,6 +34,7 @@ window = {
 
 			blockoverride "button_close" {
 				onclick = "[GetVariableSystem.Set('at_find_artifacts_window_visible', 'no')]"
+				using = AT_ArtifactSearchClear
 				onclick = "[GetScriptedGui('at_artifacts_window_close_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			}
 		}
@@ -93,6 +94,8 @@ window = {
 			minimumsize = { 0 10 }
 		}
 	}
+
+	at_artifact_matcher = {}
 
 	at_window_artifact_filters = {
 		blockoverride "filters" {
@@ -341,6 +344,7 @@ types at_types_find_artifacts_window {
 			tooltip = "AT_SELL_ARTIFACTS_TOOLTIP"
 
 			onclick = "[GetScriptedGui('at_artifacts_window_init_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('flavor', MakeScopeFlag('sell')).End)]"
+			using = AT_ArtifactSearchClear
 			onclick = "[GetVariableSystem.Set('at_find_artifacts_window_visible', 'no')]"
 			onclick = "[GetVariableSystem.Set('at_artifacts_window_visible', 'yes')]"
 			onclick = "[GetVariableSystem.Set('at_artifacts_window_flavor', 'sell')]"
@@ -353,6 +357,7 @@ types at_types_find_artifacts_window {
 			tooltip = "AT_BUY_ARTIFACTS_TOOLTIP"
 
 			onclick = "[GetScriptedGui('at_artifacts_window_init_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('flavor', MakeScopeFlag('buy')).End)]"
+			using = AT_ArtifactSearchClear
 			onclick = "[GetVariableSystem.Set('at_find_artifacts_window_visible', 'no')]"
 			onclick = "[GetVariableSystem.Set('at_artifacts_window_visible', 'yes')]"
 			onclick = "[GetVariableSystem.Set('at_artifacts_window_flavor', 'buy')]"

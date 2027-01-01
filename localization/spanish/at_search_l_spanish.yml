@@ -1,0 +1,4 @@
+﻿l_spanish:
+ # Internal keys for the artifact name search, don't translate
+ AT_SEARCH_QUOTES: "'\"()"
+ AT_SEARCH_FORMAT_END: "#!"

@@ -1,3 +1,5 @@
+[b]New feature: Search by name![/b] You can now search for artifacts by name when finding, buying, or selling them. It relies on a hack and may sometimes return wrong results, see the README below.
+
 [h2]Overview[/h2]
 
 With this mod, you can search for artifacts, buy them from other characters, and sell them to other characters. The game doesn't have an artifact trading system, so this mod adds one. Since such a system would not be usable without advanced artifact filtering and sorting, it adds an "artifact finder" as well.

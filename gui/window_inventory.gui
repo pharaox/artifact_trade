@@ -1722,6 +1722,7 @@ types InventoryViewTypes
 						tooltip = "AT_SELL_ARTIFACTS_TOOLTIP"
 
 						onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('flavor', MakeScopeFlag('sell')).End)]"
+						using = AT_ArtifactSearchClear
 						onclick = "[VariableSystem.Set('at_artifacts_window_visible', 'yes')]"
 						onclick = "[VariableSystem.Set('at_find_artifacts_window_visible', 'no')]"
 						onclick = "[VariableSystem.Set('at_artifacts_window_flavor', 'sell')]"
@@ -1733,6 +1734,7 @@ types InventoryViewTypes
 						tooltip = "AT_BUY_ARTIFACTS_TOOLTIP"
 
 						onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('flavor', MakeScopeFlag('buy')).End)]"
+						using = AT_ArtifactSearchClear
 						onclick = "[VariableSystem.Set('at_artifacts_window_visible', 'yes')]"
 						onclick = "[VariableSystem.Set('at_find_artifacts_window_visible', 'no')]"
 						onclick = "[VariableSystem.Set('at_artifacts_window_flavor', 'buy')]"
