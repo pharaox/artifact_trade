@@ -55,9 +55,11 @@ window = {
 				size = { 640 700 }
 
 				blockoverride "scrollbox_content" {
-					vbox = {
+					fixedgridbox = {
 						datamodel = "[GetPlayer.MakeScope.GetList('at_artifacts_window_artifacts')]"
-						layoutpolicy_horizontal = expanding
+						datamodel_reuse_widgets = yes # Creates only the visible rows
+						addcolumn = 600
+						addrow = 90
 						visible = "[GetScriptedGui('at_artifacts_window_artifacts_gui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 
 						item = {
