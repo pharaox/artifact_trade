@@ -1719,7 +1719,7 @@ types InventoryViewTypes
 					button_standard = {
 						text = "AT_SELL_ARTIFACTS"
 						enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('flavor', MakeScopeFlag('sell')).End)]"
-						tooltip = "AT_SELL_ARTIFACTS_TOOLTIP"
+						tooltip = "[SelectLocalization(ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('flavor', MakeScopeFlag('sell')).End), 'AT_SELL_ARTIFACTS_TOOLTIP', 'AT_SELL_ARTIFACTS_DISABLED_TOOLTIP')]"
 
 						onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('flavor', MakeScopeFlag('sell')).End)]"
 						using = AT_ArtifactSearchClear
@@ -1731,7 +1731,7 @@ types InventoryViewTypes
 					button_standard = {
 						text = "AT_BUY_ARTIFACTS"
 						enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('flavor', MakeScopeFlag('buy')).End)]"
-						tooltip = "AT_BUY_ARTIFACTS_TOOLTIP"
+						tooltip = "[SelectLocalization(ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('flavor', MakeScopeFlag('buy')).End), 'AT_BUY_ARTIFACTS_TOOLTIP', 'AT_BUY_ARTIFACTS_DISABLED_TOOLTIP')]"
 
 						onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('flavor', MakeScopeFlag('buy')).End)]"
 						using = AT_ArtifactSearchClear

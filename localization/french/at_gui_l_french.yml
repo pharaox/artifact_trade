@@ -1,8 +1,10 @@
 ﻿l_french:
  AT_SELL_ARTIFACTS: "Sell Artifacts"
  AT_SELL_ARTIFACTS_TOOLTIP: "$AT_SELL_ARTIFACTS$ $AT_WARNING_REDUCED_RANGE$"
+ AT_SELL_ARTIFACTS_DISABLED_TOOLTIP: "$AT_SELL_ARTIFACTS$\n[GetScriptedGui('at_artifacts_window_init_gui').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('flavor', MakeScopeFlag('sell')).End)]"
  AT_BUY_ARTIFACTS: "Buy Artifacts"
  AT_BUY_ARTIFACTS_TOOLTIP: "$AT_BUY_ARTIFACTS$ $AT_WARNING_REDUCED_RANGE$"
+ AT_BUY_ARTIFACTS_DISABLED_TOOLTIP: "$AT_BUY_ARTIFACTS$\n[GetScriptedGui('at_artifacts_window_init_gui').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('flavor', MakeScopeFlag('buy')).End)]"
  AT_FIND_ARTIFACTS: "Artifact Finder"
  AT_FIND_ARTIFACTS_TOOLTIP: "#T Find Artifact#!\nFind any [artifact|E] in the game."
 

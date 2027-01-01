@@ -42,6 +42,7 @@
 * Added an Owner Is Inside Diplomatic Range filter to the Artifact Finder and the buy and sell artifact windows, by @RusianHu.
 * Added searching for artifacts by name to the Artifact Finder and the buy and sell artifact windows, in all languages. Based on a pull request by @Relvl.
 * The Artifact Finder and the buy and sell artifact windows are now much faster when showing many artifacts.
+* The tooltips of the Buy Artifacts and Sell Artifacts buttons now show why the buttons are disabled.
 
 ### Bug Fixes
 

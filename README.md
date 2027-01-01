@@ -166,6 +166,8 @@ For added realism and also to improve performance on lower-end machines, whether
 
 The AI uses a slightly different version of the above due to engine limitations.
 
+Characters whose rite has the *Aniconism* or *Extinction of Dharma* tenet can't buy or sell artifacts at all. The same applies to characters who are imprisoned, or serving as a knight in an army. If this applies to you, the **Buy Artifacts** and **Sell Artifacts** buttons are disabled.
+
 ## Destroying Artifacts
 
 The UI for destroying artifacts is not changed compared to vanilla. As before, you can use the interaction directly or via the **Inventory** and **Artifact Details** windows.
