@@ -601,11 +601,18 @@ at_artifacts_window_get_filtered_artifacts_effect = {
 			# Filter by equipped
 			trigger_if = {
 				limit = { ROOT.var:at_artifacts_window_selected_equipped_filter_option = flag:_equipped }
+				exists = artifact_owner
 				is_equipped = yes
 			}
 			trigger_else_if = {
 				limit = { ROOT.var:at_artifacts_window_selected_equipped_filter_option = flag:_not_equipped }
-				is_equipped = no
+				trigger_if = {
+					limit = { exists = artifact_owner }
+					is_equipped = no
+				}
+				trigger_else = {
+					always = yes # Enshrined in a holy site
+				}
 			}
 			trigger_else = {
 				always = yes

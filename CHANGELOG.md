@@ -41,6 +41,10 @@
 
 * Added an Owner Is Inside Diplomatic Range filter to the Artifact Finder and the buy and sell artifact windows, by @RusianHu.
 
+### Bug Fixes
+
+* Fixed errors when filtering by equipped artifacts if there are artifacts enshrined in holy sites.
+
 ## Version 0.20.0
 
 ### Decisions
