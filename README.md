@@ -109,7 +109,7 @@ You can also initiate the **Buy Artifact** and **Sell Artifact** interactions di
 
 The *base artifact prices* in this mod correspond to the destroy prices in CK3 1.9. However, instead of being based on rarity, the formula used here is based on the artifact's *Quality and Wealth Average (QWA)*, two hidden properties with values from 0 to 100 that actually determine the rarity. The actual formula is:
 
-* Determine QWA as `(quality + wealth) / 2`
+* Determine QWA as `(quality + wealth) / 2`. If the artifact's rarity has been increased without changing these properties, e.g. by a curator while visiting a holding, QWA is increased to match the new rarity.
 * Multiply by 2.5
 * Multiply by `0.5 + 0.5 * (durability / max_durability)`
 * If the artifact is unique, multiply by 3

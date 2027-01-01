@@ -20,6 +20,7 @@
 * Artifact prices are now divided by 1.2 for each party that has a tribal or nomadic government.
 * Artifact prices are now multiplied or divided by up to 1.1 for the recipient's greed.
 * Merchants with artisan experience now get better artifact prices, multiplied or divided by up to 1.1.
+* Artifact prices and AI willingness to trade now take into account that the artifact's rarity has been increased, for example by a curator while visiting a holding.
 * Ask prices are now never lower than the artifact destroy value after applying all other price factors, so that artifacts can't be bought and destroyed for a profit.
 * Traveling merchants now have the smallest trading range, like other traveling characters.
 * Artifact destroy prices are now lower for all characters with a tribal or nomadic government, not only for tribal ones.
